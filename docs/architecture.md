@@ -280,7 +280,7 @@ Bộ đánh giá cũng dùng được làm regression test cho agent. Cách làm
 ## 7. Tích hợp vào Dream
 Bộ đánh giá hiện chưa nối với Dream, user vẫn phải tự đưa video vào công cụ. Phần trả việc cho agent đã có và chạy được trên kết quả chấm đã lưu, còn phần gọi tự động cần làm ở phía Dream. Luồng dự kiến như sau:
 
-1. Sau khi agent render xong, Dream gửi video, brief và trace sang bộ đánh giá.
+1. Sau khi agent render xong, Dream gửi video, brief, brand assets và trace sang bộ đánh giá.
 2. Bộ đánh giá chấm, sau đó `agent_loop.py` trả về một trong ba việc:
 
 | Trả về | Khi nào | Ai làm tiếp |
@@ -296,7 +296,10 @@ Agent không được tự sửa theo cảnh báo. Bộ đánh giá vẫn còn f
 | Chấm và trả JSON cho agent | Đã có, [xem cách chạy](../evaluator/README.md#nối-với-agent) |
 | Đưa bộ đánh giá lên server để Dream gọi | Chưa làm |
 | Dream tự gọi sau mỗi lần render | Cần team Dream |
+| Dream gửi brand assets của session: logo, ảnh sản phẩm, mã màu, font | Cần team Dream. Công cụ hiện chỉ nhận mã màu và tên font bằng chữ trong brief, chưa nhận ảnh |
 | Dream gửi `shot_id`, prompt, reference, model của từng shot | Cần team Dream. Nếu thiếu phần này thì chỉ suy được số shot từ điểm cut, và khâu gây ra vẫn là nghi vấn |
+
+Các criteria về brand như Logo usage, Product fidelity, Brand colors và Typography đã có sẵn trong RUBRIC. Nếu thiếu brand assets thì bộ đánh giá ghi "chưa chấm được", không tính là đạt. Do đó, khi Dream gửi kèm brand assets thì các mục này sẽ có căn cứ để chấm mà không phải đổi tiêu chí.
 
 Yêu cầu sửa ghi rõ shot nào và việc cần làm: sửa text layer, dựng lại, hay chỉ render lại shot hỏng. File JSON để sẵn chỗ trống cho `shot_id`, prompt và reference, vì phần này chỉ Dream điền được.
 
