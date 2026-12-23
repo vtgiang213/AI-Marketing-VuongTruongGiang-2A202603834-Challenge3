@@ -52,11 +52,11 @@ def judge(tier, name, n=1, call=send):
     if tier == 'xem-lai':
         F = [f for f in json.load(open(f'{d}/or_tieu-chuan_1.json', encoding='utf-8'))['findings'] if f.get('code') in CODES]
         if not F: return None
-        c = build(d, False)[:-1] + [{'type': 'text', 'text': 'Một bộ chấm khác báo các lỗi dưới đây trong video. Với từng lỗi, tự xem lại đúng chỗ và đúng giây rồi cho biết có thấy lỗi đó thật không. Chỉ xác nhận khi chỉ ra được bằng chứng trong khung hình.\n' + json.dumps([dict(i=i, start=f.get('start'), end=f.get('end'), evidence=f.get('evidence')) for i, f in enumerate(F)], ensure_ascii=False) + '\nCâu trả lời chỉ gồm một khối JSON: {"results": [{"i": 0, "confirmed": true, "evidence": "thấy gì, ở giây nào"}]}'}]
+        c = build(d, False)[:-1] + [{'type': 'text', 'text': 'Một bộ chấm khác báo các lỗi dưới đây trong video. Với từng lỗi, tự xem lại đúng chỗ và đúng giây rồi cho biết có thấy lỗi đó thật không. Chỉ xác nhận khi chỉ ra được bằng chứng trong frame.\n' + json.dumps([dict(i=i, start=f.get('start'), end=f.get('end'), evidence=f.get('evidence')) for i, f in enumerate(F)], ensure_ascii=False) + '\nCâu trả lời chỉ gồm một khối JSON: {"results": [{"i": 0, "confirmed": true, "evidence": "thấy gì, ở giây nào"}]}'}]
         j = ask(tier, c, name, call); assert {x['i'] for x in j['results']} == set(range(len(F))), 'thiếu kết quả'
     else: j = ask(tier, build(d, tier == 'tieu-chuan' and json.load(open(d + '/case.json', encoding='utf-8'))['measures']['has_audio']), name, call); assert isinstance(j['findings'], list)
     json.dump(j, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); return j
-CODES = {'BC1', 'BC2', 'BC6'}  # lỗi logo, sản phẩm, lệch giữa các cảnh: đúng nhóm đã tính với Opus
+CODES = {'BC1', 'BC2', 'BC6'}  # lỗi logo, sản phẩm, lệch giữa các shot: đúng nhóm đã tính với Opus
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')

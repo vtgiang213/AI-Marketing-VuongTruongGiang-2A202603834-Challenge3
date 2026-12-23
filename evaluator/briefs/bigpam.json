@@ -10,9 +10,9 @@
  "audio_required": true,
  "intent": "Video ca nhạc: Resize ăn một cây nấm lạ rồi ngủ say, bốn người bạn ăn theo để vào giấc mơ tìm cậu ấy. Cuối phim cả năm nằm ngủ trên sàn.",
  "requirements": [
-  "Năm nhân vật giữ đúng ngoại hình ở mọi cảnh",
+  "Năm nhân vật giữ đúng ngoại hình ở mọi shot",
   "Cắt sang màn đen ngay trước khi hai ngón tay chạm nhau, rồi hiện tên bài hát",
-  "Các cảnh cùng bối cảnh phải trông như một nơi"
+  "Các shot cùng bối cảnh phải trông như một nơi"
  ],
  "copy": null,
  "note": "Tóm tắt từ trang case công khai, không phải brief gốc đầy đủ"

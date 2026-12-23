@@ -1,18 +1,18 @@
-Opus 5.6 (qua CLI)             bắt 10/12 [55%–95%]  báo nhầm 3/12 [9%–53%]  thiếu 0
-Qwen4-35B-A3B                  bắt 4/12 [14%–61%]  báo nhầm 0/12 [0%–24%]  thiếu 0
-Qwen3.8 Omni-Flash, lần 1      bắt 5/12 [19%–68%]  báo nhầm 0/12 [0%–24%]  thiếu 0
-Qwen3.8 Omni-Flash, lần 2      bắt 5/12 [19%–68%]  báo nhầm 0/12 [0%–24%]  thiếu 0
-Gemini Helium                  bắt 6/12 [25%–75%]  báo nhầm 1/12 [1%–35%]  thiếu 0
-Qwen4-Max                      bắt 7/12 [32%–81%]  báo nhầm 3/12 [9%–53%]  thiếu 0
-Helium hoặc Qwen4-Max          bắt 8/12 [39%–86%]  báo nhầm 3/12 [9%–53%]  thiếu 0
+Opus 5.6 (qua CLI)             bắt 10/12 [55%–95%]  false positive 3/12 [9%–53%]  thiếu 0
+Qwen4-35B-A3B                  bắt 4/12 [14%–61%]  false positive 0/12 [0%–24%]  thiếu 0
+Qwen3.8 Omni-Flash, lần 1      bắt 5/12 [19%–68%]  false positive 0/12 [0%–24%]  thiếu 0
+Qwen3.8 Omni-Flash, lần 2      bắt 5/12 [19%–68%]  false positive 0/12 [0%–24%]  thiếu 0
+Gemini Helium                  bắt 6/12 [25%–75%]  false positive 1/12 [1%–35%]  thiếu 0
+Qwen4-Max                      bắt 7/12 [32%–81%]  false positive 3/12 [9%–53%]  thiếu 0
+Helium hoặc Qwen4-Max          bắt 8/12 [39%–86%]  false positive 3/12 [9%–53%]  thiếu 0
 Omni-Flash cùng kết luận giữa hai lần: 22/24
-Qwen4-35B-A3B      24 cảnh: 24 lượt, trung vị 16 giây (dài nhất 53), $0.0011/lượt, thử lại 0
-Qwen4-35B-A3B      5 video Vita Dream: 5 lượt, trung vị 69 giây (dài nhất 137), $0.0016/lượt, thử lại 0
-Qwen3.8 Omni-Flash 24 cảnh: 48 lượt, trung vị 34 giây (dài nhất 104), $0.0015/lượt, thử lại 0
-Qwen3.8 Omni-Flash 5 video Vita Dream: 10 lượt, trung vị 119 giây (dài nhất 149), $0.0069/lượt, thử lại 0
-Gemini Helium      24 cảnh: 24 lượt, trung vị 22 giây (dài nhất 55), $0.0173/lượt, thử lại 0
-Gemini Helium      5 video Vita Dream: 5 lượt, trung vị 65 giây (dài nhất 87), $0.0344/lượt, thử lại 0
-Qwen4-Max          24 cảnh: 24 lượt, trung vị 23 giây (dài nhất 49), $0.0140/lượt, thử lại 0
-Qwen4-Max          5 video Vita Dream: 5 lượt, trung vị 107 giây (dài nhất 218), $0.0657/lượt, thử lại 0
-Gemini 4 Neon      5 video Vita Dream: 5 lượt, trung vị 118 giây (dài nhất 142), $0.1360/lượt, thử lại 0
+Qwen4-35B-A3B      24 scene: 24 lượt, median 16 giây (dài nhất 53), $0.0011/lượt, thử lại 0
+Qwen4-35B-A3B      5 video Vita Dream: 5 lượt, median 69 giây (dài nhất 137), $0.0016/lượt, thử lại 0
+Qwen3.8 Omni-Flash 24 scene: 48 lượt, median 34 giây (dài nhất 104), $0.0015/lượt, thử lại 0
+Qwen3.8 Omni-Flash 5 video Vita Dream: 10 lượt, median 119 giây (dài nhất 149), $0.0069/lượt, thử lại 0
+Gemini Helium      24 scene: 24 lượt, median 22 giây (dài nhất 55), $0.0173/lượt, thử lại 0
+Gemini Helium      5 video Vita Dream: 5 lượt, median 65 giây (dài nhất 87), $0.0344/lượt, thử lại 0
+Qwen4-Max          24 scene: 24 lượt, median 23 giây (dài nhất 49), $0.0140/lượt, thử lại 0
+Qwen4-Max          5 video Vita Dream: 5 lượt, median 107 giây (dài nhất 218), $0.0657/lượt, thử lại 0
+Gemini 4 Neon      5 video Vita Dream: 5 lượt, median 118 giây (dài nhất 142), $0.1360/lượt, thử lại 0
 Tổng đã tốn $3.3646

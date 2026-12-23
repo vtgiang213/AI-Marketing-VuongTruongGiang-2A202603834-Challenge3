@@ -34,15 +34,15 @@ Q5-5|Background drift|Bối cảnh, ánh sáng đổi vô lý|Generation|Dùng e
 Q6-1|Implausible motion|Chuyển động sai vật lý|Generation|Regenerate shot, hoặc cutaway
 Q6-2|Flicker|Hình nhấp nháy, rung hạt|Generation|Deflicker, hoặc regenerate shot
 Q7-1|Static footage|Gần như ảnh tĩnh ngoài ý đồ|Prompt|Thêm subject motion hoặc camera movement
-Q8-1|Stray frame|Frame lạ chen giữa hai cảnh|Editing|Trim frame thừa
-Q8-2|Jump cut|Cảnh nhảy đột ngột ngoài ý đồ|Editing|Chỉnh điểm cắt hoặc thêm cutaway
+Q8-1|Stray frame|Frame lạ chen giữa hai shot|Editing|Trim frame thừa
+Q8-2|Jump cut|Hình nhảy đột ngột ngoài ý đồ|Editing|Chỉnh điểm cắt hoặc thêm cutaway
 Q9-1|Missing audio|Mất tiếng|Audio mix|Xuất lại audio track
 Q9-2|Loudness off-target|Âm lượng lệch mức brief|Audio mix|Loudness normalization theo LUFS trong brief
 Q9-3|Unclear voice|Lời bị nhạc lấn hoặc rè|Audio mix|Ducking nhạc dưới lời đọc
 Q10-1|Out of sync|Tiếng không khớp hình hoặc khẩu hình|Editing|Căn lại audio, hoặc làm lại lip-sync
 CP1-1|Policy risk|Có thể vi phạm chính sách nền tảng|Brief|Người duyệt chính sách xem lại
 CP2-1|Third-party mark|Dính logo, nhãn hiệu bên thứ ba|Prompt|Yêu cầu đồ không logo; bản đã xong thì inpainting xóa logo
-CP3-1|Wrong specs|Sai khung hình, độ phân giải, định dạng|Export|Dùng đúng export preset của nền tảng
+CP3-1|Wrong specs|Sai aspect ratio, độ phân giải, định dạng|Export|Dùng đúng export preset của nền tảng
 CP4-1|Outside safe zone|Chữ, logo bị giao diện che|Typography|Dời vào safe zone
 CP5-1|Flashing risk|Nhấp nháy quá 3 lần mỗi giây|Editing|Giảm tần suất nhấp nháy'''
 M = {x[0]: dict(zip(('name', 'sign', 'stage', 'fix'), x[1:])) for x in (l.split('|') for l in T.split('\n'))}

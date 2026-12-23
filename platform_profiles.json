@@ -136,7 +136,7 @@
     },
     "organic": {
       "ai_label": {
-        "value": "Gắn nhãn nội dung AI hoặc chỉnh sửa đáng kể có cảnh, người trông như thật",
+        "value": "Gắn nhãn nội dung AI hoặc chỉnh sửa đáng kể có bối cảnh, người trông như thật",
         "level": "required",
         "source": "https://www.tiktok.com/community-guidelines/en/integrity-authenticity"
       },

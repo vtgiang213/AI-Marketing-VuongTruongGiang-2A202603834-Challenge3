@@ -30,7 +30,7 @@ Kết quả nằm trong `runs/<tên>/`: `phieu.md` cho người xem lại, `resu
 
 | File | Việc |
 |---|---|
-| `measure.py` | Đo thời lượng, khung hình, âm lượng, đứng hình, nhấp nháy |
+| `measure.py` | Đo thời lượng, aspect ratio, âm lượng, đứng hình, nhấp nháy |
 | `evaluate.py` | Gọi AI chấm, lọc phát hiện, áp luật, ra kết luận |
 | `api_judge.py` | Chấm qua Claude API, có trần chi tiêu mỗi video |
 | `tool.py`, `tool.html` | Công cụ duyệt video |

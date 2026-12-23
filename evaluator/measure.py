@@ -1,4 +1,4 @@
-"""Phần chấm bằng code: đo thông số, tiếng, đứng hình, nhấp nháy, đổi cảnh; xuất ảnh mỗi 0,5 giây.
+"""Phần chấm bằng code: đo thông số, tiếng, đứng hình, nhấp nháy, cut; xuất ảnh mỗi 0,5 giây.
 Dùng: python check_video.py <video> <thư mục kết quả>"""
 import sys, os, re, json, subprocess, cv2, numpy as np, imageio_ffmpeg
 FF = imageio_ffmpeg.get_ffmpeg_exe()

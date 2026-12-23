@@ -2,6 +2,8 @@
 
 Mã và nguồn [n] theo [criteria.md](criteria.md).
 
+Thuật ngữ được thống nhất sau khi chấm, nội dung luật không đổi.
+
 ## Hai mức
 
 Câu hỏi để phân mức: **máy có chắc không?** Chắc thì chặn, không chắc thì hỏi người.
@@ -17,7 +19,7 @@ Không nêu được nó trái với điều gì thì **không báo**.
 
 ## Luật chung
 1. **Báo thì phải nêu căn cứ:** câu trong brief hoặc guidelines, quy định, số đo, hoặc hỏng hóc cụ thể. "Trông hơi lạ" không phải căn cứ.
-2. **Không kết luận từ một frame.** Với chuyển động và chuyển cảnh, AI xem cả chuỗi frame trước và sau.
+2. **Không kết luận từ một frame.** Với chuyển động và transition, AI xem cả chuỗi frame trước và sau.
 3. **Chặn khi hai cách đọc khớp nhau.** Ví dụ OCR và AI cùng đọc ra chữ sai. Nếu lệch nhau thì chỉ cảnh báo.
 4. **Người chốt cảnh báo ở tốc độ thường, có bật tiếng.** Người xác nhận là lỗi thì video thành Not ready, người thấy ổn thì bỏ cảnh báo.
 5. **Thiếu dữ liệu để đối chiếu** (không có brief, không có ảnh sản phẩm) thì ghi "chưa chấm được", không tính là Pass.
@@ -51,8 +53,8 @@ Lượt xem đó trả lời 4 tiêu chí máy không tự chấm được: Q3, 
 |---|---|---|---|
 | BC1 Logo usage | **Chặn** | Logo chèn phẳng sai hình, sai màu, bị kéo méo so với file gốc, hoặc thiếu khi brief yêu cầu. Logo trên vật thể (cốc, áo) thì cảnh báo, bắt buộc xác nhận | Logo nghiêng theo góc máy, đang mờ dần |
 | BC2 Product fidelity | Cảnh báo, bắt buộc xác nhận | Sai hình dáng, màu hoặc chi tiết so với ảnh gốc | Khác do góc máy, ánh sáng |
-| BC3 Brand colors | Cảnh báo, bắt buộc xác nhận | Màu của chữ hoặc mảng đồ họa lệch mã màu trong guidelines | Màu của cảnh quay |
-| BC4 Typography | Cảnh báo, bắt buộc xác nhận | Chữ chèn không giống font trong brand assets | Chữ có sẵn trong cảnh |
+| BC3 Brand colors | Cảnh báo, bắt buộc xác nhận | Màu của chữ hoặc mảng đồ họa lệch mã màu trong guidelines | Màu của footage |
+| BC4 Typography | Cảnh báo, bắt buộc xác nhận | Chữ chèn không giống font trong brand assets | Chữ có sẵn trong footage |
 | BC5 Claim accuracy | **Chặn** | Giá, ngày, số liệu, công dụng khác hoặc không có trong brief và guidelines | Câu cảm xúc, không nêu thông tin kiểm chứng được |
 | BC6 Brand asset stability | Cảnh báo, bắt buộc xác nhận | Logo hoặc sản phẩm đổi hình giữa các frame | Đổi do xoay hoặc bị che |
 | BC7 Brand pronunciation | Cảnh báo, bắt buộc xác nhận | Bản chép lời ra tên khác tên brand | Không có lời đọc |
@@ -65,11 +67,11 @@ Lượt xem đó trả lời 4 tiêu chí máy không tự chấm được: Q3, 
 | Q1 Human anatomy | Cảnh báo | Thừa, thiếu, dính ngón; mặt hoặc cơ thể biến dạng | Bị che, hoặc nhòe do chuyển động |
 | Q2 Imaging quality | Cảnh báo | Chủ thể chính mờ, nhiễu, cháy sáng | Nền xóa phông |
 | Q3 Aesthetic quality | Cảnh báo | Người xem thấy bố cục hoặc ánh sáng chưa đạt | Máy không tự báo |
-| Q4 Legibility | Cảnh báo | Tương phản dưới 4,5:1 (chữ lớn 3:1), hoặc hiện dưới 0,33 giây mỗi từ | Chữ trang trí có sẵn trong cảnh |
-| Q5 Temporal consistency | Cảnh báo | Cùng người, vật, bối cảnh mà đổi hình, màu hoặc số lượng | Sang cảnh khác theo brief |
+| Q4 Legibility | Cảnh báo | Tương phản dưới 4,5:1 (chữ lớn 3:1), hoặc hiện dưới 0,33 giây mỗi từ | Chữ trang trí có sẵn trong footage |
+| Q5 Temporal consistency | Cảnh báo | Cùng người, vật, bối cảnh mà đổi hình, màu hoặc số lượng | Sang shot khác theo brief |
 | Q6 Motion quality | Cảnh báo | Frame lặp hoặc đảo thứ tự; vật xuyên nhau, biến mất | Tua nhanh, slow motion có chủ ý |
-| Q7 Dynamic degree | Cảnh báo | Hình đứng từ 2 giây; từ 1 đến 2 giây nếu ở giữa cảnh | Màn kết có logo hoặc chữ |
-| Q8 Scene transitions | Cảnh báo | Khung đen, trắng hoặc lạ chen vào; hiệu ứng đứt giữa chừng; trái với brief | Lướt, quét, mờ dần chạy trọn vẹn, kể cả khi cảnh cũ còn thấy trong lúc chuyển |
+| Q7 Dynamic degree | Cảnh báo | Hình đứng từ 2 giây; từ 1 đến 2 giây nếu ở giữa shot | Màn kết có logo hoặc chữ |
+| Q8 Scene transitions | Cảnh báo | Khung đen, trắng hoặc lạ chen vào; hiệu ứng đứt giữa chừng; trái với brief | Lướt, quét, mờ dần chạy trọn vẹn, kể cả khi shot cũ còn thấy trong lúc chuyển |
 | Q9 Audio clarity | **Chặn** | Brief yêu cầu có tiếng mà video không có tiếng. Im lặng từ 2 giây ở giữa, hoặc âm lượng lệch quá 1 LUFS so với mức brief ghi, thì chỉ cảnh báo | Tiếng nhỏ dần ở cuối |
 | Q10 Audio-visual sync | Cảnh báo | Người xem thấy tiếng lệch với hành động hoặc miệng | Video chỉ có nhạc nền |
 
@@ -77,11 +79,11 @@ Lượt xem đó trả lời 4 tiêu chí máy không tự chấm được: Q3, 
 
 | Mã | Mức cao nhất | Báo khi | Không báo khi |
 |---|---|---|---|
-| CP1 Content safety | Cảnh báo, bắt buộc xác nhận | Có cảnh bạo lực, nhạy cảm, phản cảm | – |
+| CP1 Content safety | Cảnh báo, bắt buộc xác nhận | Có hình ảnh bạo lực, nhạy cảm, phản cảm | – |
 | CP2 Usage rights | Cảnh báo, bắt buộc xác nhận | Có người thật, nhạc hoặc logo bên thứ ba chưa rõ quyền | Tài sản có trong brand assets |
 | CP3 Format specs | **Chặn** | Trái mục **bắt buộc** trong hồ sơ nền tảng. Mục khuyến nghị thì cảnh báo | Mục chưa xác minh |
 | CP4 Safe zone | Cảnh báo | Copy chính hoặc logo nằm trong vùng bị giao diện che | Hồ sơ chưa có số đo |
-| CP5 Flashing | **Chặn** | Quá 3 lần nhấp nháy trong một giây | Một lần đổi cảnh |
+| CP5 Flashing | **Chặn** | Quá 3 lần nhấp nháy trong một giây | Một lần cut |
 
 **Tổng: 7 tiêu chí được phép chặn** (BR3, BR5, BC1, BC5, Q9, CP3, CP5), **22 tiêu chí chỉ cảnh báo**, trong đó 7 tiêu chí bắt buộc xác nhận (BC2, BC3, BC4, BC6, BC7, CP1, CP2).
 
@@ -92,8 +94,8 @@ Lượt xem đó trả lời 4 tiêu chí máy không tự chấm được: Q3, 
 | Tương phản 4,5:1 và 3:1 | [WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), viết cho web, dùng làm mốc tham khảo |
 | 0,33 giây mỗi từ | [BBC Subtitle Guidelines](https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles/), cho phụ đề tiếng Anh |
 | 2 giây đứng hình, im lặng | Mặc định của [FFmpeg](https://ffmpeg.org/ffmpeg-filters.html) |
-| 3 lần nhấp nháy mỗi giây | [28]; code hiện chỉ đo gần đúng trên toàn khung hình |
-| Lệch 1 LUFS âm lượng, lệch 0,5 giây thời lượng thì cảnh báo, đứng hình 1–2 giây ở giữa cảnh | **Tự đặt** |
+| 3 lần nhấp nháy mỗi giây | [28]; code hiện chỉ đo gần đúng trên toàn frame |
+| Lệch 1 LUFS âm lượng, lệch 0,5 giây thời lượng thì cảnh báo, đứng hình 1–2 giây ở giữa shot | **Tự đặt** |
 | Cách chia chặn và cảnh báo, nhãn bắt buộc xác nhận, các dòng "Không báo khi" | **Tự đặt**, bàn từ một ca Q8 trên video thật và mức rủi ro với brand |
 
 ## Cần kiểm chứng

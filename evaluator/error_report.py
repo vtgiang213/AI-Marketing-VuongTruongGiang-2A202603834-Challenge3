@@ -7,7 +7,7 @@ def shot(v, t, b):
     c = cv2.VideoCapture(v); fps = c.get(5); n = min(int(c.get(7)) - 1, round(t * fps)); c.set(1, n); ok, f = c.read(); assert ok, (v, t)
     H, W = f.shape[:2]; b = b or [0, 0, 1, 1]; f = f[int(b[1] * H):int(b[3] * H), int(b[0] * W):int(b[2] * W)]
     k = min(620 / f.shape[1], 460 / f.shape[0]); f = cv2.resize(f, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
-    return f'<figure><img alt="Khung hình giây {t}" src="data:image/jpeg;base64,{base64.b64encode(cv2.imencode(".jpg", f, [1, 85])[1]).decode()}"><figcaption>{t} giây, frame {n}</figcaption></figure>'
+    return f'<figure><img alt="Frame giây {t}" src="data:image/jpeg;base64,{base64.b64encode(cv2.imencode(".jpg", f, [1, 85])[1]).decode()}"><figcaption>{t} giây, frame {n}</figcaption></figure>'
 num = lambda t: f'{t:g}'.replace('.', ',')
 WHY = {'Reference': ('lỗi lộ ra khi so hai shot khác nhau', 'Hai shot dùng reference khác nhau thì chốt Reference. Dùng chung mà vẫn lệch thì chuyển sang Generation.'),
        'Generation': ('hình sai ngay trong shot, hoặc model vẽ hỏng chữ', 'Prompt và reference của shot đều đúng thì chốt Generation. Sai một trong hai thì chuyển về khâu đó.'),
@@ -15,7 +15,7 @@ WHY = {'Reference': ('lỗi lộ ra khi so hai shot khác nhau', 'Hai shot dùng
        'Typography': ('chữ được chèn lên sau khi có hình', 'Clip gốc chưa có chữ thì chốt Typography. Chữ nằm sẵn trong clip gốc thì chuyển sang Generation.')}
 def flow(x, stage, meas):
     c = [0] + meas['cuts'] + [meas['duration_s']]; sh = sorted({max(i for i in range(len(c) - 1) if c[i] <= t) for t in x['t']}); a, b = WHY[stage]
-    return ('<ol class="flow"><li><b>Giây lỗi</b>' + ', '.join(map(num, x['t'])) + '</li><li><b>Shot</b>' + '; '.join(f'shot {i + 1} ({num(c[i])}–{num(c[i + 1])} giây)' for i in sh) + '<small>Suy ra từ chỗ cắt cảnh</small></li>'
+    return ('<ol class="flow"><li><b>Giây lỗi</b>' + ', '.join(map(num, x['t'])) + '</li><li><b>Shot</b>' + '; '.join(f'shot {i + 1} ({num(c[i])}–{num(c[i + 1])} giây)' for i in sh) + '<small>Suy ra từ điểm cut</small></li>'
             f'<li class="miss"><b>Prompt, reference, model</b>Chưa có, cần trace từ Dream</li><li><b>Khâu nghi gây ra</b>{stage}: {a}</li></ol><p><b>Khi có trace:</b> {b}</p>')
 def main(src, out):
     X = json.loads(E.rd(src)); by_code, by_stage, cards = defaultdict(list), defaultdict(list), []

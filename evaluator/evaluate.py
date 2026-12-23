@@ -54,7 +54,7 @@ def code_checks(m, brief, prof):
     elif d.get('hard') and D > d['value'] + .1: add('BR5', 'block', 0, D, f'Dài {D} giây', f"Brief ghi tối đa {d['value']} giây", 'Cắt ngắn lại')
     elif not d.get('hard') and abs(D - d['value']) > .5: add('BR5', 'warn', 0, D, f'Dài {D} giây', f"Brief mong muốn {d['value']} giây", 'Lệch như vậy có chấp nhận được không?')
     def ratio(s): a, b = s.split(':'); return float(a) / float(b)
-    if brief.get('aspect_ratio') and abs(m['ratio'] / ratio(brief['aspect_ratio']) - 1) > .03: add('CP3', 'warn', 0, D, f"Khung {m['width']}×{m['height']}", f"Brief ghi {brief['aspect_ratio']}", 'Khung hình có ổn không?')
+    if brief.get('aspect_ratio') and abs(m['ratio'] / ratio(brief['aspect_ratio']) - 1) > .03: add('CP3', 'warn', 0, D, f"Khung {m['width']}×{m['height']}", f"Brief ghi {brief['aspect_ratio']}", 'Aspect ratio có ổn không?')
     if not prof: NA.append(('CP3', 'Chưa chọn nền tảng, mới so với brief')); NA.append(('CP4', 'Chưa chọn nền tảng'))
     else:
         def rule(key, bad, ev):
@@ -104,10 +104,10 @@ Bạn là người kiểm video trước khi đăng. Chỉ dùng các file nêu 
 ```json
 {json.dumps(keep, ensure_ascii=False)}
 ```
-`frozen` là các đoạn hình đứng từ 1 giây, `cuts` là các chỗ đổi cảnh (giây).
+`frozen` là các đoạn hình đứng từ 1 giây, `cuts` là các cut (giây).
 
 ## Hình ảnh
-Xem HẾT các ảnh sau. `frames_*` là ảnh cắt mỗi 0,5 giây, `cuts_*` mỗi hàng là 6 frame liên tiếp quanh một chỗ đổi cảnh.
+Xem HẾT các ảnh sau. `frames_*` là ảnh cắt mỗi 0,5 giây, `cuts_*` mỗi hàng là 6 frame liên tiếp quanh một cut.
 {imgs}
 
 Trước khi báo, phải phóng to chỗ nghi ngờ ở nhiều mốc giây:
@@ -130,7 +130,7 @@ Ghi đúng một file JSON theo đường dẫn được giao:
  "texts": [{{"start": 0.0, "end": 0.0, "text": "chữ chèn trên màn hình, chép nguyên văn"}}],
  "findings": [{{"code": "Q1", "start": 0.0, "end": 0.0, "evidence": "thấy gì, ở đâu trong khung",
    "basis_type": "brief | measurement | defect | regulation", "basis": "nếu là brief thì chép NGUYÊN VĂN một đoạn trong brief; loại khác thì ghi số đo, hỏng hóc hoặc quy định cụ thể",
-   "sure": true, "question": "câu hỏi để người xem trả lời", "suspected_step": "brief | prompt | reference | render | typography | ghép cảnh"}}],
+   "sure": true, "question": "câu hỏi để người xem trả lời", "suspected_step": "brief | prompt | reference | render | typography | dựng"}}],
  "not_assessed": [{{"code": "BC2", "reason": "thiếu gì để đối chiếu"}}]}}
 ```
 `sure` là true chỉ khi bạn đã phóng to và chắc chắn. Không có gì đáng báo thì để `findings` rỗng.

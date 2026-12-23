@@ -8,13 +8,13 @@ import evaluate as E, openrouter_judge as O
 from error_codes import M, S
 HERE = os.path.dirname(os.path.abspath(__file__)); RUNS = HERE + '/runs'; PORT = 8765; LIMIT = 0.5  # USD tối đa cho một lần chấm
 O.TIER.update({'helium': ('google/gemini-helium', 1.5, 7.5, None), 'qwen4max': ('qwen/qwen4-max', 1.425, 4.275, None)})
-# gói: tên, [(model trong openrouter_judge, file kết quả, nghe được tiếng)], chi phí và thời gian trung vị đã đo trên 5 video
+# gói: tên, [(model trong openrouter_judge, file kết quả, nghe được tiếng)], chi phí và thời gian median đã đo trên 5 video
 TIERS = {'nhanh': ('Tiết kiệm', [('tieu-chuan', 'or_tieu-chuan_1', True)], 'khoảng $0,01, 2 phút'),
          'tieu-chuan': ('Tiêu chuẩn', [('helium', 'or_helium_1', True)], 'khoảng $0,03–0,05, 1–2 phút'),
          'ky': ('Kỹ', [('helium', 'or_helium_1', True), ('qwen4max', 'or_qwen4max_1', False)], 'khoảng $0,10–0,20, 2–4 phút')}
 NAME = {'tieu-chuan': 'Qwen3.8 Omni-Flash', 'helium': 'Gemini Helium', 'qwen4max': 'Qwen4-Max'}
-STAGE = {'brief': 'Brief', 'prompt': 'Prompt', 'reference': 'Reference', 'render': 'Generation', 'typography': 'Typography', 'ghép cảnh': 'Editing'}
-VI = {'BR1': 'Đúng nội dung brief', 'BR2': 'Đúng phong cách', 'BR3': 'Đúng chữ bắt buộc', 'BR4': 'Hành động và góc máy', 'BR5': 'Thời lượng', 'BR6': 'Đúng lời đọc', 'BC1': 'Logo', 'BC2': 'Đúng sản phẩm', 'BC3': 'Màu brand', 'BC4': 'Font chữ', 'BC5': 'Thông tin, ưu đãi', 'BC6': 'Logo, sản phẩm giữ nguyên', 'BC7': 'Đọc đúng tên brand', 'BC8': 'Giọng điệu brand', 'Q1': 'Cơ thể người', 'Q2': 'Chất lượng hình', 'Q3': 'Thẩm mỹ', 'Q4': 'Chữ dễ đọc', 'Q5': 'Nhất quán giữa các cảnh', 'Q6': 'Chuyển động tự nhiên', 'Q7': 'Mức chuyển động', 'Q8': 'Chuyển cảnh', 'Q9': 'Tiếng rõ', 'Q10': 'Tiếng khớp hình', 'CP1': 'Nội dung an toàn', 'CP2': 'Quyền sử dụng', 'CP3': 'Thông số file', 'CP4': 'Vùng an toàn', 'CP5': 'Nhấp nháy'}
+STAGE = {'brief': 'Brief', 'prompt': 'Prompt', 'reference': 'Reference', 'render': 'Generation', 'typography': 'Typography', 'dựng': 'Editing'}
+VI = {'BR1': 'Đúng nội dung brief', 'BR2': 'Đúng phong cách', 'BR3': 'Đúng chữ bắt buộc', 'BR4': 'Hành động và góc máy', 'BR5': 'Thời lượng', 'BR6': 'Đúng lời đọc', 'BC1': 'Logo', 'BC2': 'Đúng sản phẩm', 'BC3': 'Màu brand', 'BC4': 'Font chữ', 'BC5': 'Thông tin, ưu đãi', 'BC6': 'Logo, sản phẩm giữ nguyên', 'BC7': 'Đọc đúng tên brand', 'BC8': 'Giọng điệu brand', 'Q1': 'Cơ thể người', 'Q2': 'Chất lượng hình', 'Q3': 'Thẩm mỹ', 'Q4': 'Chữ dễ đọc', 'Q5': 'Nhất quán giữa các shot', 'Q6': 'Chuyển động tự nhiên', 'Q7': 'Mức chuyển động', 'Q8': 'Transition', 'Q9': 'Tiếng rõ', 'Q10': 'Tiếng khớp hình', 'CP1': 'Nội dung an toàn', 'CP2': 'Quyền sử dụng', 'CP3': 'Thông số file', 'CP4': 'Safe zone', 'CP5': 'Nhấp nháy'}
 FIX = {'Brief': 'Kiểm lại thông tin trong brief', 'Prompt': 'Sửa prompt của shot đó theo brief', 'Reference': 'Dùng chung một reference cho các shot liên quan', 'Generation': 'Regenerate shot', 'Typography': 'Sửa nội dung hoặc cách hiện của lớp chữ theo brief', 'Editing': 'Chỉnh điểm cắt', 'Audio mix': 'Mix lại tiếng', 'Compositing': 'Ghép lại từ file gốc'}
 dump = lambda o, p: json.dump(o, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 read = lambda p: json.load(open(p, encoding='utf-8'))

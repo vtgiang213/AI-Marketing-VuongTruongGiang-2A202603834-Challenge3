@@ -36,7 +36,7 @@ Bảng trên là yêu cầu cho **quảng cáo**. Mỗi hồ sơ ghi thêm chỗ
 
 | Nền tảng | Bài đăng thường khác ở đâu | Nguồn |
 |---|---|---|
-| TikTok | Gắn nhãn khi nội dung AI có cảnh hoặc người trông như thật | [20] |
+| TikTok | Gắn nhãn khi nội dung AI có bối cảnh hoặc người trông như thật | [20] |
 | Facebook | Khuyên dùng MP4 hoặc MOV, các mục khác chưa xác minh | [23] |
 | Instagram Reels | Khuyên dùng 9:16. Mức tối đa 300 MB và tối thiểu 3 giây mới xác nhận cho đăng qua API | [24] |
 | YouTube Shorts | Vuông hoặc dọc, tối đa 3 phút. Khai báo nội dung AI trông như thật | [21], [22] |
@@ -114,7 +114,7 @@ Mỗi phát hiện ghi: mã tiêu chí, giây xuất hiện, căn cứ, khâu ng
 | Q5 | Temporal consistency | Người, vật, bối cảnh, ánh sáng nhất quán suốt video? | Motion | Model xem chuỗi frame, người quyết định | Cảnh báo | Render | [5], [6], [8], [10], [11], [26] |
 | Q6 | Motion quality | Chuyển động mượt, không flicker, hợp vật lý? | Motion | v1: người. v1.1: AI cảnh báo, người quyết định | Cảnh báo | Render | [6], [8], [9], [11] |
 | Q7 | Dynamic degree | Có đủ chuyển động, không giống ảnh tĩnh? | Motion | Công cụ đo, người xem lại | Cảnh báo | Prompt, render | [6], [8], [10] |
-| Q8 | Scene transitions | Các cảnh nối nhau mạch lạc? (một cảnh: Không áp dụng) | Motion | Model gắn cờ, người quyết định | Cảnh báo | Prompt, ghép cảnh | [4], [26] |
+| Q8 | Scene transitions | Các shot nối nhau mạch lạc? (chỉ một shot: Không áp dụng) | Motion | Model gắn cờ, người quyết định | Cảnh báo | Prompt, dựng | [4], [26] |
 | Q9 | Audio clarity | Tiếng rõ, không mất tiếng, không rè? | Audio | Code đo âm lượng, người nghe | Chặn | Speech, music, ghép âm thanh | [2], phần rè: tự thêm |
 | Q10 | Audio-visual sync | Âm thanh khớp hình và chữ? | Audio | Model gắn cờ, người quyết định | Cảnh báo | Ghép âm thanh | [2], [5], [7], [26] |
 
