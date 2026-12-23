@@ -26,6 +26,17 @@ python evaluate.py run gsm film.mp4 briefs/gsm_doc.json instagram_reels
 
 Thử luật chấm, không cần cài gì thêm: `python test_evaluate.py`
 
+## Nối với agent
+
+```
+python agent_loop.py examples/result.json
+python agent_loop.py examples/result.json --trace examples/trace.json --human examples/human.json
+```
+
+Lệnh đầu trả `ask_human`, lệnh sau trả `fix` kèm đúng shot cần sửa. `result.json` là kết quả thật của gói Tiêu chuẩn trên video Green SM dọc; `trace.json` và `human.json` là dữ liệu minh họa.
+
+## File
+
 Kết quả nằm trong `runs/<tên>/`: `phieu.md` cho người xem lại, `result.json` cho máy đọc.
 
 | File | Việc |
@@ -35,6 +46,7 @@ Kết quả nằm trong `runs/<tên>/`: `phieu.md` cho người xem lại, `resu
 | `api_judge.py` | Chấm qua Claude API, có trần chi tiêu mỗi video |
 | `tool.py`, `tool.html` | Công cụ duyệt video |
 | `compare.py` | So lỗi giữa hai bản render cùng brief |
+| `agent_loop.py`, `test_agent_loop.py` | Trả việc tiếp theo cho agent dạng JSON, và kiểm thử |
 | `openrouter_judge.py` | Gửi thẳng video cho Gemini, Qwen qua OpenRouter, có trần chi tiêu |
 | `zoom.py` | Công cụ phóng to frame cho AI |
 | `error_codes.py`, `error_report.py` | Mã lỗi và báo cáo phiếu lỗi |

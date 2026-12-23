@@ -1,0 +1,68 @@
+{
+ "note": "Trace giả định để minh họa định dạng, không phải dữ liệu của Dream.",
+ "shots": [
+  {
+   "shot_id": "shot-01",
+   "start": 0,
+   "end": 5.7,
+   "prompt": "(prompt của shot 1)",
+   "reference": [
+    "(reference của shot 1)"
+   ]
+  },
+  {
+   "shot_id": "shot-02",
+   "start": 5.7,
+   "end": 11.5,
+   "prompt": "(prompt của shot 2)",
+   "reference": [
+    "(reference của shot 2)"
+   ]
+  },
+  {
+   "shot_id": "shot-03",
+   "start": 11.5,
+   "end": 12.5,
+   "prompt": "(prompt của shot 3)",
+   "reference": [
+    "(reference của shot 3)"
+   ]
+  },
+  {
+   "shot_id": "shot-04",
+   "start": 12.5,
+   "end": 14.6,
+   "prompt": "(prompt của shot 4)",
+   "reference": [
+    "(reference của shot 4)"
+   ]
+  },
+  {
+   "shot_id": "shot-05",
+   "start": 14.6,
+   "end": 16.3,
+   "prompt": "(prompt của shot 5)",
+   "reference": [
+    "(reference của shot 5)"
+   ]
+  },
+  {
+   "shot_id": "shot-06",
+   "start": 16.3,
+   "end": 19.0,
+   "prompt": "(prompt của shot 6)",
+   "reference": [
+    "(reference của shot 6)"
+   ]
+  },
+  {
+   "shot_id": "shot-07",
+   "start": 19.0,
+   "end": 19.1,
+   "prompt": "(prompt của shot 7)",
+   "reference": [
+    "(reference của shot 7)"
+   ]
+  }
+ ]
+}

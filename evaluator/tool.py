@@ -31,14 +31,19 @@ def clean(j):
     na = [dict(code=str(x.get('code', '')), reason=str(x.get('reason') or '')) for x in j.get('not_assessed', []) if isinstance(x, dict)]
     return dict(j, intent=str(j.get('intent') or ''), findings=out, not_assessed=na)
 
+def advice(f):
+    """Khâu nghi gây ra và cách sửa. Nhiều mã con cùng khớp thì đưa hết lựa chọn."""
+    own = [c for c in M if c.split('-')[0] == f['code']]; st = STAGE.get(str(f.get('suspected_step', '')).lower()) or (M[own[0]]['stage'] if own else 'Chưa rõ'); fx = list(dict.fromkeys(M[c]['fix'] for c in own if M[c]['stage'] == st))
+    return st, 'Chọn một: ' + '; '.join(fx) if len(fx) > 1 else fx[0] if fx else FIX.get(st, '')
+
 def result(cid, tier):
     """Áp luật của evaluate.py lên các lượt chấm của một gói."""
     d = f'{RUNS}/{cid}'; g = f'{d}/goi_{tier}'; shutil.rmtree(g, ignore_errors=True); os.makedirs(g); shutil.copy(d + '/case.json', g); J = [read(f'{d}/{f}.json') for _, f, _ in TIERS[tier][1]]
     for i, j in enumerate(J, 1): dump(clean(j), f'{g}/judge_{i}.json')
     E.decide(f'{cid}/goi_{tier}'); r = read(g + '/result.json'); R = E.rules(); F = []
     for f in r['findings']:
-        own = [c for c in M if c.split('-')[0] == f['code']]; st = STAGE.get(str(f.get('suspected_step', '')).lower()) or (M[own[0]]['stage'] if own else 'Chưa rõ'); fx = list(dict.fromkeys(M[c]['fix'] for c in own if M[c]['stage'] == st))  # nhiều mã con cùng khớp thì đưa hết lựa chọn
-        F.append(dict(code=f['code'], name=R[f['code']]['name'], vi=VI.get(f['code'], ''), level=f['level'], start=f['start'], end=f['end'], evidence=say(f['evidence']), basis=say(f['basis']), question=say(f.get('question')), stage=st, fix='Chọn một: ' + '; '.join(fx) if len(fx) > 1 else fx[0] if fx else FIX.get(st, ''),
+        st, fix = advice(f)
+        F.append(dict(code=f['code'], name=R[f['code']]['name'], vi=VI.get(f['code'], ''), level=f['level'], start=f['start'], end=f['end'], evidence=say(f['evidence']), basis=say(f['basis']), question=say(f.get('question')), stage=st, fix=fix,
                       by=[NAME[TIERS[tier][1][int(x.split()[1]) - 1][0]] for x in f['judges']] if f.get('judges') else ['Code đo'], sure=bool(f.get('sure', True))))
     run = [j['_run'] for j in J]
     return dict(models=[NAME[t] for t, _, _ in TIERS[tier][1]], seconds=max(x['seconds'] for x in run), usd=sum(x['usd'] for x in run), findings=F, dropped=len(r['dropped']),

@@ -1,0 +1,138 @@
+{
+ "case": "gsm_doc/goi_tieu-chuan",
+ "verdict": "Needs review",
+ "judges": 1,
+ "findings": [
+  {
+   "code": "BC6",
+   "start": 13.0,
+   "end": 17.0,
+   "evidence": "Tem chữ '1555' phía sau xe biến thành ký tự nhòe/sai ('TISS / TAKS') ở shot 16.3s-17.0s; tem hông 'Green SM' bị biến dạng ở 13.5s-15.0s.",
+   "basis_type": "brief",
+   "basis": "Giữ đúng tem xe và biển số trên mọi shot",
+   "sure": true,
+   "question": "Tem số điện thoại 1555 và logo hông xe bị biến dạng có cần render lại không?",
+   "suspected_step": "render",
+   "by": "AI 1",
+   "judges": [
+    "AI 1"
+   ],
+   "level": "must",
+   "id": 1
+  },
+  {
+   "code": "CP3",
+   "level": "warn",
+   "start": 0,
+   "end": 19.1,
+   "evidence": "Khung 720×1078",
+   "basis": "Brief ghi 9:16",
+   "question": "Aspect ratio có ổn không?",
+   "by": "code",
+   "id": 2
+  },
+  {
+   "code": "BR1",
+   "start": 0.0,
+   "end": 19.0,
+   "evidence": "Banner góc trái trên ghi 'Pick up Kimo at the Outrigger Canoe Club' suốt video, không đúng bối cảnh đón Mrs Tư ở chợ Bến Thành.",
+   "basis_type": "brief",
+   "basis": "tài xế Tài đón Mrs Tư ở chợ Bến Thành, trong một Sài Gòn trông như game thế giới mở.",
+   "sure": true,
+   "question": "Nội dung banner nhiệm vụ có cần sửa lại sang tiếng Việt đúng tên Mrs Tư và chợ Bến Thành không?",
+   "suspected_step": "typography",
+   "by": "AI 1",
+   "judges": [
+    "AI 1"
+   ],
+   "level": "warn",
+   "id": 3
+  },
+  {
+   "code": "BR1",
+   "start": 0.0,
+   "end": 19.0,
+   "evidence": "HUD dùng minimap tròn viền hồng tím, sao truy nã nhấp nháy và bộ đếm tiền/máu/giáp giống giao diện GTA.",
+   "basis_type": "brief",
+   "basis": "Không đưa tên game, logo, font, UI, nhạc hay nhân vật có thật của game nào lên màn hình; HUD, banner, font tự thiết kế theo brand",
+   "sure": true,
+   "question": "Các chi tiết HUD như sao truy nã và minimap có vi phạm quy định cấm UI giống game có thật không?",
+   "suspected_step": "typography",
+   "by": "AI 1",
+   "judges": [
+    "AI 1"
+   ],
+   "level": "warn",
+   "id": 4
+  },
+  {
+   "code": "Q5",
+   "start": 8.5,
+   "end": 10.5,
+   "evidence": "Mrs Tư giơ giỏ hàng cao bất thường lên quá đầu lúc đứng chờ (8.5s-9.0s) và đổi vị trí khi lên xe.",
+   "basis_type": "defect",
+   "basis": "Chuyển động nhân vật và vật thể không nhất quán (lỗi AI render).",
+   "sure": false,
+   "question": "Hành động giơ giỏ hàng của nhân vật có gây cảm giác giả/lỗi ở tốc độ xem thường không?",
+   "suspected_step": "render",
+   "by": "AI 1",
+   "judges": [
+    "AI 1"
+   ],
+   "level": "warn",
+   "id": 5
+  },
+  {
+   "code": "Q8",
+   "start": 11.4,
+   "end": 12.6,
+   "evidence": "Transition đột ngột từ sau xe sang góc gầm xe tối đen (11.5s) rồi biến hình trực tiếp sang bánh xe (12.5s).",
+   "basis_type": "defect",
+   "basis": "Transition bị gãy nhịp, hình gầm xe tối gây khó hiểu.",
+   "sure": true,
+   "question": "Shot gầm xe từ 11.5s đến 12.5s có nên bỏ hoặc thay thế không?",
+   "suspected_step": "dựng",
+   "by": "AI 1",
+   "judges": [
+    "AI 1"
+   ],
+   "level": "warn",
+   "id": 6
+  },
+  {
+   "code": "BR4",
+   "start": 11.5,
+   "end": 14.6,
+   "evidence": "Shot quay gầm xe tối (11.5s-12.5s) và cận bánh/hông xe (12.6s-14.6s) thay vì góc đuổi sau đuôi xe.",
+   "basis_type": "brief",
+   "basis": "Ngôn ngữ máy là camera gameplay: sau lưng nhân vật khi đi bộ, đuổi sau đuôi xe khi lái",
+   "sure": true,
+   "question": "Các shot cận bánh xe và gầm xe này có cần cắt bỏ để giữ đúng ngôn ngữ camera gameplay không?",
+   "suspected_step": "dựng",
+   "by": "AI 1",
+   "judges": [
+    "AI 1"
+   ],
+   "level": "warn",
+   "id": 7
+  }
+ ],
+ "dropped": [],
+ "not_assessed": {
+  "CP3": "Chưa chọn nền tảng, mới so với brief",
+  "CP4": "Chưa chọn nền tảng",
+  "BC1": "Thiếu file brand guidelines/logo gốc của Green SM để đối chiếu.",
+  "BC2": "Thiếu ảnh mẫu xe gốc để kiểm tra chi tiết ngoại hình.",
+  "BC3": "Thiếu mã màu chuẩn trong brand guidelines.",
+  "BC4": "Thiếu quy định font chữ chuẩn của brand.",
+  "BR1": "Video có tỉ lệ khung 720x1078 (~2:3), lệch nhẹ so với chuẩn 9:16."
+ },
+ "cuts": [
+  5.7,
+  11.5,
+  12.5,
+  14.6,
+  16.3,
+  19.0
+ ]
+}

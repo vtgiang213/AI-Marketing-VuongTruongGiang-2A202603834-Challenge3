@@ -43,7 +43,26 @@ Mỗi lỗi thành một phiếu: trace, mô tả, khâu nghi gây ra, đề xu�
 
 **So trước và sau khi sửa agent:** `compare.py` liệt kê lỗi nào hết, còn, mới giữa hai bản render cùng brief. Bộ chấm cũng tự dao động: gói Tiết kiệm chấm lại 5 video y hệt chỉ trùng 3/7 cảnh báo. Vì vậy chỉ nói agent tốt lên khi thay đổi vượt mức này và người đã chốt lỗi.
 
-**Đề nghị với Dream:** gắn `shot_id`, prompt, reference và model vào từng phiếu. Bộ đánh giá biết lỗi ở giây nào; trace cho biết shot đó được tạo ra sao, từ đó xác định được khâu gây ra.
+## Tích hợp vào Dream
+**Chưa nối với Dream.** Hiện người dùng tự đưa video vào công cụ. Phần trả việc cho agent đã có và chạy được trên kết quả chấm đã lưu; phần gọi tự động cần làm ở phía Dream.
+
+1. **Agent render xong,** Dream gửi video, brief và trace sang bộ đánh giá.
+2. **Bộ đánh giá chấm,** rồi `agent_loop.py` trả về một trong ba việc:
+
+| Trả về | Khi nào | Ai làm tiếp |
+|---|---|---|
+| `fix` | Có lỗi Chặn, hoặc người đã chốt là lỗi | Agent sửa đúng shot, render lại, chấm lại |
+| `ask_human` | Còn cảnh báo chưa chốt, hoặc đã tự sửa 2 vòng mà vẫn còn lỗi Chặn | Người trả lời từng câu |
+| `final_review` | Agent hết việc | Người xem trọn video và quyết định đăng |
+
+**Agent không tự sửa theo cảnh báo.** Bộ chấm còn báo sai và còn sót, nên sửa theo mọi cảnh báo sẽ tốn tiền render cho chỗ không hỏng. Chạy thử trên 5 video với cả ba gói: 14/15 lượt trả về `ask_human`, 1 lượt `final_review`, chưa lượt nào có lỗi Chặn. Tức là lúc này tích hợp giúp bỏ việc chép tay, chưa bỏ được người chốt.
+
+| Phần | Hiện trạng |
+|---|---|
+| Chấm và trả JSON cho agent | Đã có, [xem cách chạy](evaluator/README.md#nối-với-agent) |
+| Đưa bộ đánh giá lên server để Dream gọi | Chưa làm |
+| Dream tự gọi sau mỗi lần render | Cần team Dream |
+| Dream gửi `shot_id`, prompt, reference, model của từng shot | Cần team Dream. Thiếu phần này thì chỉ suy được số shot từ điểm cut, và khâu gây ra vẫn là nghi vấn |
 
 ## Ba gói theo chi phí
 
