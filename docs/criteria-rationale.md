@@ -6,13 +6,13 @@
 
 | Lớp | Bảo đảm điều gì | Trạng thái |
 |---|---|---|
-| **1. Ma trận** | Đủ nhóm | Đã làm, mục 2 |
-| **2. Tài liệu** | Đủ tiêu chí trong từng ô | Đã làm một lượt, mục 3 |
-| **3. Người thật** | Bắt phần hai lớp trên còn sót | Chưa làm, mục 5 |
+| 1. Ma trận | Đủ nhóm | Đã làm, mục 2 |
+| 2. Tài liệu | Đủ criteria trong từng ô | Đã làm một lượt, mục 3 |
+| 3. Người thật | Bắt phần hai lớp trên còn sót | Chưa làm, mục 5 |
 
-Kết hợp tài liệu với ý kiến người thật rồi nhờ chuyên gia đánh giá là cách xây thang đo Boateng và cộng sự khuyên dùng [2].
+Cách làm này dựa trên Boateng và cộng sự [2]: kết hợp tài liệu với ý kiến người thật, sau đó nhờ chuyên gia đánh giá.
 
-Không thể chứng minh tuyệt đối là đủ. Shankar và cộng sự (UIST 2024) cho thấy chính việc chấm làm người ta nhận ra tiêu chí mới [1].
+Tuy nhiên, không thể chứng minh tuyệt đối là đã đủ. Shankar và cộng sự (UIST 2024) cho thấy chính việc chấm làm người ta nhận ra criteria mới [1]. Do đó, bảng này cần được bổ sung trong lúc sử dụng.
 
 ## 2. Ma trận
 
@@ -23,19 +23,19 @@ Không thể chứng minh tuyệt đối là đủ. Shankar và cộng sự (UIS
 | **Output quality**<br>Chính video: kỹ thuật và thực tế | Q1 Human anatomy<br>Q2 Imaging quality<br>Q3 Aesthetic quality | Q4 Legibility | Q5 Temporal consistency<br>Q6 Motion quality<br>Q7 Dynamic degree<br>Q8 Scene transitions | Q9 Audio clarity<br>Q10 Audio-visual sync |
 | **Compliance**<br>Quy định nền tảng, bản quyền, an toàn | CP1 Content safety<br>CP2 Usage rights<br>CP3 Format specs | CP4 Safe zone | CP5 Flashing | CP2 Usage rights |
 
-**Vì sao đủ cột:** file video chỉ có hình và tiếng chạy theo thời gian. Chữ nằm trong hình, tách riêng vì cách chấm khác hẳn (so từng ký tự).
+Các cột được coi là đủ vì file video chỉ có hình và tiếng chạy theo thời gian. Chữ nằm trong hình nhưng được tách riêng, vì cách chấm khác hẳn (so từng ký tự).
 
-**Vì sao đủ hàng:** một video chỉ có thể sai so với điều được yêu cầu (brief), điều brand quy định (guidelines, assets), chuẩn kỹ thuật và thực tế (chính nó), hoặc quy định bên ngoài.
+Các hàng được coi là đủ vì một video chỉ có thể sai so với điều được yêu cầu (brief), điều brand quy định (guidelines, assets), chuẩn kỹ thuật và thực tế (chính nó), hoặc quy định bên ngoài.
 
-Muốn nói ma trận thiếu nhóm thì phải chỉ ra một phần khác của video, hoặc một chuẩn khác để so. Cách lập ma trận để rà hết các tổ hợp gần với phân tích hình thái của Zwicky [5]. VBench cũng tách chất lượng của chính video khỏi mức khớp với yêu cầu, tương tự hàng Output quality và Brief adherence.
+Nếu muốn nói ma trận thiếu nhóm thì phải chỉ ra một phần khác của video, hoặc một chuẩn khác để so. Cách lập ma trận để rà hết các tổ hợp gần với phân tích hình thái của Zwicky [5]. VBench cũng tách chất lượng của chính video khỏi mức khớp với yêu cầu, tương tự hàng Output quality và Brief adherence.
 
-Ma trận đã giúp phát hiện hai chỗ mà bước đối chiếu tài liệu bỏ sót: **BC8 Tone of voice** cho âm thanh và **CP5 Flashing**.
+Ma trận đã giúp phát hiện hai criteria mà bước đối chiếu tài liệu bỏ sót: BC8 Tone of voice cho âm thanh và CP5 Flashing.
 
-**Thuật ngữ:** Brief, Brand guidelines, Brand assets, Typography, Tone of voice, Approval lấy theo tài liệu Vita Dream. Imaging quality, Aesthetic quality, Dynamic degree, Temporal consistency, Motion quality, Product fidelity lấy theo VBench, VideoScore, VideoReward và AdSpark. Tên 4 hàng và các tên còn lại là mình đặt theo cách gọi quen thuộc trong ngành.
+Về thuật ngữ, Brief, Brand guidelines, Brand assets, Typography, Tone of voice, Approval được lấy theo tài liệu Vita Dream. Imaging quality, Aesthetic quality, Dynamic degree, Temporal consistency, Motion quality, Product fidelity được lấy theo VBench, VideoScore, VideoReward và AdSpark. Tên 4 hàng và các tên còn lại được đặt theo cách gọi quen thuộc trong ngành.
 
 ## 3. Đối chiếu với tài liệu
 
-**124 tiêu chí** từ 11 nguồn, nhiều tiêu chí trùng nhau giữa các nguồn: **86 có chỗ tương ứng**, 38 bị loại có lý do.
+Tổng cộng có 124 tiêu chí từ 11 nguồn, trong đó nhiều tiêu chí trùng nhau giữa các nguồn. Kết quả là 86 tiêu chí có chỗ tương ứng trong bảng, còn 38 tiêu chí bị loại có lý do.
 
 | Nguồn | Số tiêu chí | Có trong bảng | Loại |
 |---|---|---|---|
@@ -84,20 +84,20 @@ Ma trận đã giúp phát hiện hai chỗ mà bước đối chiếu tài li�
 
 ## 4. Điều kiện để giữ một tiêu chí
 
-Mình đặt 4 điều kiện: ảnh hưởng quyết định đăng, quan sát được trong video, không trùng tiêu chí khác, chỉ ra được khâu để sửa. Cách chia nhóm lớn rồi tới lỗi con, kèm mức nặng nhẹ, tương tự MQM trong ngành dịch [3].
+Mỗi criteria phải đạt 4 điều kiện: ảnh hưởng quyết định đăng, quan sát được trong video, không trùng criteria khác, và chỉ ra được khâu để sửa. Cách chia nhóm lớn rồi tới lỗi con, kèm mức nặng nhẹ, tương tự MQM trong ngành dịch [3].
 
 ## 5. Làm sao biết còn thiếu
 
-- **Ô "Lý do khác":** mỗi lần chấm, người chấm ghi được lỗi không có trong bảng. Cả nhóm rà lại các lý do này để thêm hoặc sửa tiêu chí.
-- **Độ bão hòa:** áp dụng cách của Guest và cộng sự [4]: theo dõi tỉ lệ lý do mới so với số lý do ban đầu, dừng khi còn tối đa 5%. Phương pháp gốc dành cho phỏng vấn, dùng cho video là cách mình điều chỉnh. Tác giả cũng nói ngưỡng này không bảo đảm đã thật sự bão hòa.
-- **Tỉ lệ bao phủ:** số video bị người loại mà lý do nằm trong bảng, chia cho tổng số video bị loại. Đây là con số trả lời trực tiếp câu hỏi "đã đủ chưa".
-- **Tiêu chí thừa:** tiêu chí không bao giờ ảnh hưởng quyết định đăng, hoặc luôn sai cùng một tiêu chí khác, thì gộp hoặc bỏ.
+- Ô "Lý do khác": mỗi lần chấm, người chấm ghi được lỗi không có trong bảng. Sau đó cả nhóm rà lại các lý do này để thêm hoặc sửa criteria.
+- Độ bão hòa: áp dụng cách của Guest và cộng sự [4], tức là theo dõi tỉ lệ lý do mới so với số lý do ban đầu và dừng khi còn tối đa 5%. Phương pháp gốc dành cho phỏng vấn, nên việc dùng cho video là phần điều chỉnh thêm. Tác giả cũng nói ngưỡng này không bảo đảm đã thật sự bão hòa.
+- Tỉ lệ bao phủ: số video bị loại mà lý do nằm trong bảng, chia cho tổng số video bị loại. Đây là con số trả lời trực tiếp câu hỏi "đã đủ chưa".
+- Criteria thừa: nếu một criteria không bao giờ ảnh hưởng quyết định đăng, hoặc luôn sai cùng một criteria khác, thì gộp hoặc bỏ.
 
 ## 6. Giới hạn
 
-- Việc đối chiếu do AI làm một lượt, cần ít nhất một người kiểm tra độc lập.
+- Việc đối chiếu do AI làm một lượt, nên cần ít nhất một người kiểm tra độc lập.
 - Một số nguồn mới đọc một phần hoặc qua bản tóm tắt, nên tên và nghĩa tiêu chí cần đối chiếu lại bản gốc.
-- Bao phủ tài liệu không có nghĩa là bao phủ thực tế. Bước 2 và 3 mới kiểm tra được điều đó.
+- Bao phủ tài liệu không có nghĩa là bao phủ thực tế. Phải làm lớp 3 thì mới kiểm tra được điều đó.
 
 ## 7. Nguồn phương pháp
 

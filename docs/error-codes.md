@@ -1,6 +1,6 @@
 # Mã lỗi
 
-45 mã cho 29 tiêu chí. Khâu gây ra là **nghi vấn** từ video, chỉ chắc khi xem trace của agent hoặc sửa rồi render lại.
+45 mã cho 29 tiêu chí. Khâu gây ra chỉ là nghi vấn suy ra từ video. Muốn xác định chắc chắn thì phải xem trace của agent, hoặc sửa rồi render lại.
 
 ## Các khâu
 - **Brief**: thông tin đầu vào

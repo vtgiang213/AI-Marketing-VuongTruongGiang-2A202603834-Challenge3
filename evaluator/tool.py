@@ -61,7 +61,10 @@ labels = lambda: {k: dict(name=v[0], models=[NAME[t] for t, _, _ in v[1]], cost=
 CDN = 'https://d39c7ass7745v2.cloudfront.net/academy/%s/film.mp4'
 DEMO = [('gsm_doc', 'Green SM dọc', 'gsm-gta-doc'), ('gsm_ngang', 'Green SM ngang', 'gsm-gta-ngang'), ('black_friday', 'Black Friday', 'black-friday'), ('bigpam', 'BigPAM', 'bigpam-mv'), ('vinhomes', 'Vinhomes Global Gate', 'vinhomes-global-gate')]
 HIT = {('gsm_doc', 2): 'helium', ('gsm_doc', 3): 'helium', ('black_friday', 5): 'helium qwen4max', ('bigpam', 2): 'helium tieu-chuan'}  # model nào tìm lại lỗi đã xác nhận, đối chiếu bằng mắt
+OPUS = {('gsm_doc', 2), ('gsm_doc', 3), ('gsm_ngang', 2), ('gsm_ngang', 5), ('black_friday', 5), ('bigpam', 2)}  # lượt chấm thứ hai của Opus, độc lập với lượt đã tìm ra các lỗi này
 def demo(known, out):
+    TIERS['opus'] = ('Baseline', [('opus', 'opus_lap', False)], 'khoảng $0,58–1,40, 1,5–4 phút'); NAME['opus'] = 'Opus 5.6'  # chỉ có trong demo
+    for k in OPUS: HIT[k] = HIT.get(k, '') + ' opus'
     K = read(known); V = []
     for cid, title, slug in DEMO:
         r = record(cid, title, CDN % slug, TIERS, 'https://dream.vita.day/academy/' + slug)

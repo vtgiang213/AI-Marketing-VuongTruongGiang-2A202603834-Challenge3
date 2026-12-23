@@ -1,12 +1,12 @@
 # Challenge 3: Bảng tiêu chí chấm video thương hiệu do AI tạo
 
-**Bộ chấm trả lời một câu hỏi:** video này đã publish-ready cho **nền tảng đã chọn** chưa, không cần sửa gì thêm?
+Bộ đánh giá trả lời một câu hỏi: video này đã publish-ready cho nền tảng đã chọn chưa, không cần sửa gì thêm?
 
-**Phạm vi:** chất lượng video AI tạo ra và mức đúng brand. Không chấm video có hay, có bán được hàng hay không.
+Phạm vi đánh giá là chất lượng video AI tạo ra và mức đúng brand. Bộ đánh giá không chấm video có hay hoặc có bán được hàng hay không.
 
 ## 0. Một lõi chung, thay phần đầu vào
 
-Có một bộ chấm duy nhất. Khi đổi nền tảng hay thương hiệu, chỉ đổi dữ liệu đưa vào, không đổi tiêu chí hay code.
+Chỉ có một bộ đánh giá duy nhất. Khi đổi nền tảng hay thương hiệu, chỉ cần đổi dữ liệu đưa vào, không đổi criteria hay code.
 
 | Thành phần | Chứa gì | Đổi khi nào |
 |---|---|---|
@@ -15,10 +15,10 @@ Có một bộ chấm duy nhất. Khi đổi nền tảng hay thương hiệu, c
 | **Brand** | Brand guidelines và brand assets trên Vita Dream | Đổi thương hiệu |
 | **Brief** | Thông điệp, chữ, thời lượng, nền tảng, **mục đích đăng** (bài thường, quảng cáo hoặc cả hai) | Mỗi video |
 
-- Brief adherence, Brand consistency và Output quality chấm **một lần** cho mỗi video. Đăng thêm nền tảng khác thì chỉ chạy lại Compliance.
-- Mỗi nền tảng có kết quả riêng. Cùng một video có thể đăng được trên Facebook Feed nhưng chưa đăng được trên Reels.
-- Bản cắt lại (ví dụ từ 9:16 sang 4:5) là một video mới, phải chấm lại từ đầu vì logo hoặc chữ có thể bị cắt.
-- Trong hồ sơ, vi phạm điều **bắt buộc** là Chặn, vi phạm điều **khuyến nghị** là Cảnh báo. Mục **chưa xác minh** thì ghi "chưa chấm được", không tự đoán.
+- Brief adherence, Brand consistency và Output quality chỉ cần chấm một lần cho mỗi video. Nếu đăng thêm nền tảng khác thì chỉ chạy lại Compliance.
+- Mỗi nền tảng có kết quả riêng. Ví dụ cùng một video có thể đăng được trên Facebook Feed nhưng chưa đăng được trên Reels.
+- Bản cắt lại (ví dụ từ 9:16 sang 4:5) được coi là một video mới. Do đó phải chấm lại từ đầu, vì logo hoặc chữ có thể bị cắt.
+- Trong hồ sơ, vi phạm điều bắt buộc là Chặn, còn vi phạm điều khuyến nghị là Cảnh báo. Mục nào chưa xác minh thì ghi "chưa chấm được", không tự đoán.
 
 Bốn hồ sơ đầu tiên nằm trong `platform_profiles.json`:
 
@@ -30,9 +30,9 @@ Bốn hồ sơ đầu tiên nằm trong `platform_profiles.json`:
 | Nhãn AI | Bắt buộc bật | Chưa xác minh | Chưa xác minh | Tùy khu vực, có nêu Việt Nam |
 | Nguồn | [1], [12] | [19] | [15] | [16], [17], [18] |
 
-**Thời lượng chấm theo brief:** brief ghi mức cứng ("tối đa 15 giây") mà video vượt thì Chặn. Brief chỉ ghi thời lượng mong muốn thì lệch chỉ cảnh báo. Hồ sơ chỉ giữ giới hạn mà video marketing có thể thật sự vượt, bỏ các mức trần kỹ thuật quá lớn.
+Thời lượng được chấm theo brief. Nếu brief ghi mức cứng ("tối đa 15 giây") mà video vượt thì Chặn. Ngược lại, nếu brief chỉ ghi thời lượng mong muốn thì lệch chỉ bị cảnh báo. Hồ sơ chỉ giữ giới hạn mà video marketing có thể thật sự vượt, bỏ các mức trần kỹ thuật quá lớn.
 
-Bảng trên là yêu cầu cho **quảng cáo**. Mỗi hồ sơ ghi thêm chỗ **bài đăng thường** khác:
+Bảng trên là yêu cầu cho quảng cáo. Mỗi hồ sơ ghi thêm chỗ bài đăng thường có yêu cầu khác:
 
 | Nền tảng | Bài đăng thường khác ở đâu | Nguồn |
 |---|---|---|
@@ -41,9 +41,9 @@ Bảng trên là yêu cầu cho **quảng cáo**. Mỗi hồ sơ ghi thêm chỗ
 | Instagram Reels | Khuyên dùng 9:16. Mức tối đa 300 MB và tối thiểu 3 giây mới xác nhận cho đăng qua API | [24] |
 | YouTube Shorts | Vuông hoặc dọc, tối đa 3 phút. Khai báo nội dung AI trông như thật | [21], [22] |
 
-**Mục đích "cả hai"** gồm trường hợp đăng bài lên Page rồi đẩy quảng cáo chính bài đó: video phải đạt cả hai phần, chỗ nào khác nhau thì theo yêu cầu chặt hơn.
+Mục đích "cả hai" gồm trường hợp đăng bài lên Page rồi đẩy quảng cáo chính bài đó. Khi đó video phải đạt cả hai phần, chỗ nào khác nhau thì theo yêu cầu chặt hơn.
 
-Nhạc trên Facebook và Instagram: không dùng cho mục đích thương mại nếu chưa có quyền [25]. Tiêu chí CP2 kiểm tra việc này.
+Với nhạc trên Facebook và Instagram, không được dùng cho mục đích thương mại nếu chưa có quyền [25]. Criteria CP2 kiểm tra việc này.
 
 ## 1. Khung tiêu chí
 
@@ -56,16 +56,16 @@ Mọi lỗi đều nằm ở **một phần của video** (cột) và sai so v�
 | **Output quality**<br>Chính video: kỹ thuật và thực tế | Q1 Human anatomy<br>Q2 Imaging quality<br>Q3 Aesthetic quality | Q4 Legibility | Q5 Temporal consistency<br>Q6 Motion quality<br>Q7 Dynamic degree<br>Q8 Scene transitions | Q9 Audio clarity<br>Q10 Audio-visual sync |
 | **Compliance**<br>Quy định nền tảng, bản quyền, an toàn | CP1 Content safety<br>CP2 Usage rights<br>CP3 Format specs | CP4 Safe zone | CP5 Flashing | CP2 Usage rights |
 
-Chấm ở từng tiêu chí để biết lỗi gì. Khi có ít video, thống kê theo 4 hàng.
+Video được chấm ở từng criteria để biết cụ thể lỗi gì. Khi có ít video thì thống kê theo 4 hàng.
 
 ## 2. Cách ra quyết định
 
-Không cộng điểm trung bình, vì hình đẹp không bù được logo sai. Mỗi phát hiện thuộc một trong hai mức:
+Bộ đánh giá không dùng average score, vì điểm trung bình dễ che mất lỗi nhỏ. Trong khi đó, chỉ một sai sót nhỏ về logo, branding cũng có thể ảnh hưởng nghiêm trọng đến uy tín và gây thiệt hại kinh tế cho doanh nghiệp. Mỗi phát hiện thuộc một trong hai mức:
 
-- **Chặn:** đối chiếu được với brief, file gốc, quy định bắt buộc hoặc số đo.
-- **Cảnh báo:** có dấu hiệu cụ thể, người xem lại đúng giây đó rồi chốt.
+- Chặn: đối chiếu được với brief, file gốc, quy định bắt buộc hoặc số đo.
+- Cảnh báo: có dấu hiệu cụ thể, user xem lại đúng timestamp đó rồi chốt.
 
-Không nêu được nó trái với điều gì thì không báo. Cảnh báo về brand, nội dung nhạy cảm và bản quyền **bắt buộc xác nhận** mới được đăng, cảnh báo thường có thể bỏ qua.
+Nếu không nêu được lỗi trái với điều gì thì không báo. Cảnh báo về brand, nội dung nhạy cảm và bản quyền bắt buộc phải được user xác nhận thì mới được đăng, còn cảnh báo thường có thể bỏ qua.
 
 | Kết quả | Khi nào |
 |---|---|
@@ -73,9 +73,9 @@ Không nêu được nó trái với điều gì thì không báo. Cảnh báo v
 | **Needs review** | Không có lỗi Chặn, còn cảnh báo chưa xử lý hoặc mục chưa chấm được |
 | **Publish-ready (đề xuất)** | Không có lỗi Chặn, mọi cảnh báo đã xử lý, và người đã xem một lượt có tiếng |
 
-Mỗi phát hiện ghi: mã tiêu chí, giây xuất hiện, căn cứ, khâu nghi ngờ. Luật chi tiết cho từng tiêu chí: [scoring-rules.md](scoring-rules.md).
+Mỗi phát hiện ghi mã tiêu chí, timestamp, căn cứ và khâu nghi ngờ. Luật chi tiết cho từng criteria nằm ở [scoring-rules.md](scoring-rules.md).
 
-**Đáp án để so:** quyết định của người. Trên Vita Dream có thể dùng tính năng Approval, kết quả là Approved hoặc Rejected [29].
+Đáp án để so là quyết định của người. Trên Vita Dream có thể dùng tính năng Approval, kết quả là Approved hoặc Rejected [29].
 
 ## 3. Tiêu chí
 
@@ -128,25 +128,25 @@ Mỗi phát hiện ghi: mã tiêu chí, giây xuất hiện, căn cứ, khâu ng
 | CP4 | Safe zone | Chữ, logo không bị giao diện nền tảng che? | On-screen text | Code lấy vùng từ hồ sơ, model xác định vị trí | Cảnh báo | Prompt, typography | Hồ sơ nền tảng |
 | CP5 | Flashing | Không nhấp nháy quá 3 lần trong một giây? | Motion | Code | Chặn | Render | [28] |
 
-**Việc cần làm khi đăng, không tính là lỗi video:** nhắc bật AI label theo hồ sơ nền tảng và quy định nơi đăng.
+Ngoài ra, khi đăng cần bật AI label theo hồ sơ nền tảng và quy định nơi đăng. Việc này không tính là lỗi video.
 
 ## 4. Dùng lỗi để cải thiện agent
 
 1. Ghi lỗi và khâu nghi ngờ cho từng video.
-2. Mở log của session để xác nhận. Ví dụ BR3 Fail: chữ trong prompt đã sai thì lỗi ở khâu viết prompt; prompt đúng mà hình sai thì lỗi ở khâu render.
-3. Gom nhiều video, chọn lỗi đã xác nhận hay gặp nhất để sửa trước, ưu tiên lỗi Chặn.
-4. Chạy lại cùng bộ brief, để người chấm lại mà không biết đâu là bản mới.
+2. Mở log của session để xác nhận. Ví dụ với BR3 Fail, nếu chữ trong prompt đã sai thì lỗi ở khâu viết prompt. Ngược lại, nếu prompt đúng mà hình sai thì lỗi ở khâu render.
+3. Gom nhiều video rồi chọn lỗi đã xác nhận hay gặp nhất để sửa trước, ưu tiên lỗi Chặn.
+4. Chạy lại cùng bộ brief, sau đó để người chấm lại mà không biết đâu là bản mới.
 
 "Khâu nghi ngờ" là giả thuyết dựa trên sơ đồ harness ở Challenge 2, chưa phải kết luận.
 
 ## 5. Những điểm cần kiểm chứng
 
-- Ranh giới Chặn và Cảnh báo là tự đặt, cần chỉnh theo lý do người chấm thật đưa ra.
+- Ranh giới giữa Chặn và Cảnh báo là tự đặt, nên cần chỉnh theo lý do người chấm thật đưa ra.
 - Q1, Q5, Q6 dễ sai nhất nếu để máy tự chấm. Một benchmark mới cho thấy model còn kém xa chuyên gia ở loại lỗi này [13].
-- Người phải chấm trước khi xem kết quả máy.
-- **Tính tổng quát:** chỉnh bộ chấm trên một nền tảng, chỉ thay hồ sơ để chấm nền tảng khác, rồi so lại với người chấm.
-- Thông số nền tảng hay thay đổi, nên mỗi hồ sơ ghi ngày kiểm tra và link nguồn.
-- Brand chưa có ảnh sản phẩm trong brand assets thì BC2 là N/A.
+- Người phải chấm trước khi xem kết quả của máy.
+- Tính tổng quát: chỉnh bộ đánh giá trên một nền tảng, sau đó chỉ thay hồ sơ để chấm nền tảng khác rồi so lại với người chấm.
+- Thông số nền tảng hay thay đổi, nên mỗi hồ sơ phải ghi ngày kiểm tra và link nguồn.
+- Nếu brand chưa có ảnh sản phẩm trong brand assets thì BC2 là N/A.
 
 ## 6. Nguồn
 

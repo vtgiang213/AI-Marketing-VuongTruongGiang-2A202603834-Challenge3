@@ -6,7 +6,7 @@ A, B = E.rd(E.ROOT + '/docs/criteria.md'), E.rd(E.ROOT + '/docs/scoring-rules.md
 row = lambda t: {c[0]: c for c in ([x.strip() for x in l.strip('|').split('|')] for l in t.split('\n') if re.match(r'\| (BR|BC|Q|CP)\d+ \|', l))}
 rule = {l.split()[1]: [x.strip() for x in l.strip('|').split('|')] for l in B.split('\n') if re.match(r'\| (BR|BC|Q|CP)\d+ \w', l)}
 crit = row(A)
-MOD = {'Thông số (Code)': 'BR5 CP3 CP5 Q9', 'Chữ': 'BR3 BC4 BC5 Q4 CP4', 'Brand': 'BC1 BC2 BC3 BC6 CP2', 'Hình': 'Q1 Q2 Q5 Q6 Q7 Q8', 'Brief': 'BR1 BR2 BR4 Q3 CP1', 'Âm thanh': 'BR6 BC7 BC8 Q10'}
+MOD = {'Technical checks': 'BR5 CP3 CP5 Q9', 'Text & Typography': 'BR3 BC4 BC5 Q4 CP4', 'Brand & Product': 'BC1 BC2 BC3 BC6 CP2', 'Visual & Motion': 'Q1 Q2 Q5 Q6 Q7 Q8', 'Brief': 'BR1 BR2 BR4 Q3 CP1', 'Audio': 'BR6 BC7 BC8 Q10'}
 mod = {c: k for k, v in MOD.items() for c in v.split()}
 CODE = {'BR5', 'CP3', 'CP5', 'Q9'}; HUM = E.HUMAN | {'BR6', 'BC7'}
 who = lambda c: 'Code' if c in CODE else 'Người' if c in HUM else 'AI'
@@ -21,47 +21,47 @@ def main():
     lv = lambda c: rule[c][1].replace(', bắt buộc xác nhận', ' (phải xác nhận)')
     o = f'''# RUBRIC: chấm video thương hiệu do AI tạo
 
-**Câu hỏi:** Video này đăng được chưa, không cần sửa thêm?
+RUBRIC này trả lời câu hỏi: video này đăng được chưa, không cần sửa thêm?
 
-**Phạm vi:** chất lượng video và độ đúng brand, không gồm hiệu quả quảng cáo.
+Phạm vi đánh giá là chất lượng video và độ đúng brand, không gồm hiệu quả quảng cáo.
 
 ## 1. Thang chấm
 | Kết quả của tiêu chí | Nghĩa là |
 |---|---|
 | **Đạt** | Đã kiểm, không thấy lỗi |
-| **Cảnh báo** | Có dấu hiệu cụ thể, người xem lại đúng giây đó rồi chốt |
+| **Cảnh báo** | Có dấu hiệu cụ thể, user xem lại đúng timestamp đó rồi chốt |
 | **Chặn** | Đối chiếu được với brief, file gốc, quy định bắt buộc hoặc số đo |
 | **Chưa kiểm** | Thiếu dữ liệu hoặc gói chấm không chạy phần này. Không tính là Đạt |
 
-Không tính điểm trung bình: hình đẹp không bù được logo sai.
+Bộ đánh giá không dùng average score, vì điểm trung bình dễ che mất lỗi nhỏ. Trong khi đó, chỉ một sai sót nhỏ về logo, branding cũng có thể ảnh hưởng nghiêm trọng đến uy tín và gây thiệt hại kinh tế cho doanh nghiệp.
 
 | Kết luận cho video | Khi nào |
 |---|---|
-| **Not ready** | Có lỗi Chặn, hoặc người xác nhận một cảnh báo là lỗi |
+| **Not ready** | Có lỗi Chặn, hoặc user xác nhận một cảnh báo là lỗi |
 | **Needs review** | Không có lỗi Chặn, còn cảnh báo chưa xử lý hoặc mục chưa kiểm |
-| **Publish-ready (đề xuất)** | Không có lỗi Chặn, cảnh báo đã xử lý, người đã xem một lượt có tiếng |
+| **Publish-ready (đề xuất)** | Không có lỗi Chặn, cảnh báo đã xử lý, user đã xem một lượt có tiếng |
 
 ## 2. Phân công chấm
 | Ai chấm | Lý do | Tiêu chí | Số lượng |
 |---|---|---|---|
 | **Code** | Đo được bằng số, kết quả lặp lại được | {L('Code')} | {n('Code')} |
-| **AI** báo, người chốt | Cần nhìn và hiểu nội dung | {L('AI')} | {n('AI')} |
+| **AI** báo, user chốt | Cần nhìn và hiểu nội dung | {L('AI')} | {n('AI')} |
 | **Người** | Cần nghe hoặc cảm nhận, model hiện dùng không nghe được tiếng | {L('Người')} | {n('Người')} |
 
-Code áp luật và ra kết luận. AI chỉ báo lỗi kèm giây và căn cứ.
+Code áp luật và ra verdict, còn AI chỉ báo lỗi kèm timestamp và căn cứ.
 
 ## 3. Module
 | Module | Tiêu chí | Đang chạy bằng |
 |---|---|---|
-| **Thông số (Code)** | {MOD['Thông số (Code)'].replace(' ', ', ')} | Code |
-| **Chữ** | {MOD['Chữ'].replace(' ', ', ')} | Model chấm chung |
-| **Brand** | {MOD['Brand'].replace(' ', ', ')} | Model chấm chung |
-| **Hình** | {MOD['Hình'].replace(' ', ', ')} | Model chấm chung; Q6 do người |
-| **Brief** | {MOD['Brief'].replace(' ', ', ')} | Model chấm chung; Q3 do người |
-| **Âm thanh** | {MOD['Âm thanh'].replace(' ', ', ')} | Người nghe |
+| **Technical checks** | {MOD['Technical checks'].replace(' ', ', ')} | Code |
+| **Text & Typography** | {MOD['Text & Typography'].replace(' ', ', ')} | Model chấm chung |
+| **Brand & Product** | {MOD['Brand & Product'].replace(' ', ', ')} | Model chấm chung |
+| **Visual & Motion** | {MOD['Visual & Motion'].replace(' ', ', ')} | Model chấm chung; Q6 do user |
+| **Brief** | {MOD['Brief'].replace(' ', ', ')} | Model chấm chung; Q3 do user |
+| **Audio** | {MOD['Audio'].replace(' ', ', ')} | User nghe |
 
 ## 4. Bảng chấm
-Số [n] là nguồn trong [bảng tiêu chí](criteria.md). "Tự thêm": không lấy từ tài liệu nào.
+Số [n] là nguồn trong [bảng tiêu chí](criteria.md). "Tự thêm" nghĩa là không lấy từ tài liệu nào.
 '''
     for g, p, s in G:
         cs = [c for c in crit if re.fullmatch(p + r'\d+', c)]
@@ -69,9 +69,9 @@ Số [n] là nguồn trong [bảng tiêu chí](criteria.md). "Tự thêm": khôn
         for c in cs: o += f"| **{c}** {crit[c][1]} | {crit[c][2]} | {WHY[c]} | {who(c)} | {mod[c]} | {lv(c)} | {rule[c][2]} | {rule[c][3]} | {', '.join(x for x in M if x.split('-')[0] == c)} | {crit[c][7]} |\n"
     o += '''
 ## 5. Cơ sở chọn tiêu chí
-- **Khung:** mọi lỗi nằm ở một phần của video (hình, chữ, chuyển động, âm thanh) và sai so với một chuẩn (brief, brand, chất lượng, quy định).
-- **Đối chiếu:** 124 tiêu chí từ 11 nguồn, 86 đã có trong bảng, 38 bị loại: 23 vì là lựa chọn sáng tạo (đã chấm qua brief nếu brief yêu cầu), 14 vì đo sức hút hoặc hiệu quả marketing, 1 vì đo cả model chứ không đo từng video.
-- **Cần đội brand xác nhận:** cột "Vì sao cần" và ranh giới Chặn/Cảnh báo.
+- Khung: mọi lỗi nằm ở một phần của video (hình, chữ, chuyển động, âm thanh) và sai so với một chuẩn (brief, brand, chất lượng, quy định).
+- Đối chiếu: trong 124 tiêu chí từ 11 nguồn, 86 đã có trong bảng và 38 bị loại. Trong đó, 23 bị loại vì là lựa chọn sáng tạo (đã chấm qua brief nếu brief yêu cầu), 14 vì đo sức hút hoặc hiệu quả marketing, 1 vì đo cả model chứ không đo từng video.
+- Cần đội brand xác nhận: cột "Vì sao cần" và ranh giới Chặn/Cảnh báo.
 
 Chi tiết: [cơ sở thiết kế](criteria-rationale.md). Luật gốc: [luật chấm](scoring-rules.md).
 '''
