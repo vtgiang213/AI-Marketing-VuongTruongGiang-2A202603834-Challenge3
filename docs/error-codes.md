@@ -16,6 +16,7 @@
 - **Export**: xuất file
 
 ## Danh sách
+
 | Mã | Lỗi | Dấu hiệu | Khâu nghi gây ra | Đề xuất |
 |---|---|---|---|---|
 | BR1-1 | Missing element | Thiếu chủ thể, bối cảnh hoặc chi tiết brief yêu cầu | Prompt | Tách brief thành shot list, đối chiếu từng ý trước khi render |

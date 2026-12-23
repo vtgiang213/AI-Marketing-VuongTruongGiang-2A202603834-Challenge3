@@ -5,6 +5,7 @@
 **Phạm vi:** chất lượng video và độ đúng brand, không gồm hiệu quả quảng cáo.
 
 ## 1. Thang chấm
+
 | Kết quả của tiêu chí | Nghĩa là |
 |---|---|
 | **Đạt** | Đã kiểm, không thấy lỗi |
@@ -21,6 +22,7 @@ Không tính điểm trung bình: hình đẹp không bù được logo sai.
 | **Publish-ready (đề xuất)** | Không có lỗi Chặn, cảnh báo đã xử lý, người đã xem một lượt có tiếng |
 
 ## 2. Phân công chấm
+
 | Ai chấm | Lý do | Tiêu chí | Số lượng |
 |---|---|---|---|
 | **Code** | Đo được bằng số, kết quả lặp lại được | BR5, Q9, CP3, CP5 | 4 |
@@ -30,6 +32,7 @@ Không tính điểm trung bình: hình đẹp không bù được logo sai.
 Code áp luật và ra kết luận. AI chỉ báo lỗi kèm giây và căn cứ.
 
 ## 3. Module
+
 | Module | Tiêu chí | Đang chạy bằng |
 |---|---|---|
 | **Đo** | BR5, CP3, CP5, Q9 | Code |
@@ -43,6 +46,7 @@ Code áp luật và ra kết luận. AI chỉ báo lỗi kèm giây và căn c�
 Số [n] là nguồn trong [bảng tiêu chí](criteria.md). "Tự thêm": không lấy từ tài liệu nào.
 
 ### Brief adherence: so với brief
+
 | Tiêu chí | Câu hỏi | Vì sao cần | Ai chấm | Module | Mức cao nhất | Báo lỗi khi | Không báo khi | Mã lỗi | Nguồn |
 |---|---|---|---|---|---|---|---|---|---|
 | **BR1** Content match | Đủ chủ thể, bối cảnh và chi tiết trong brief? | Thiếu ý trong brief thì phải làm lại | AI | Brief | Cảnh báo | Một ý ghi trong brief không thấy ở frame nào | Video có thêm chi tiết phụ mà brief không cấm | BR1-1, BR1-2 | [8], [9], [10], [11] |
@@ -53,6 +57,7 @@ Số [n] là nguồn trong [bảng tiêu chí](criteria.md). "Tự thêm": khôn
 | **BR6** Voice-over script | Lời đọc đúng lời thoại được giao? | Đọc sai lời là sai thông điệp đã duyệt | Người | Âm thanh | Cảnh báo | Bản chép lời khác lời thoại được giao | Chỉ khác dấu câu | BR6-1 | [5] |
 
 ### Brand consistency: so với brand guidelines và brand assets
+
 | Tiêu chí | Câu hỏi | Vì sao cần | Ai chấm | Module | Mức cao nhất | Báo lỗi khi | Không báo khi | Mã lỗi | Nguồn |
 |---|---|---|---|---|---|---|---|---|---|
 | **BC1** Logo usage | Logo đúng file trong brand assets, đúng cách dùng trong guidelines? | Logo là dấu nhận diện chính, sai là rủi ro lớn | AI | Brand | **Chặn** | Logo chèn phẳng sai hình, sai màu, bị kéo méo so với file gốc, hoặc thiếu khi brief yêu cầu. Logo trên vật thể (cốc, áo) thì cảnh báo, bắt buộc xác nhận | Logo nghiêng theo góc máy, đang mờ dần | BC1-1, BC1-2 | [3], [27] |
@@ -65,6 +70,7 @@ Số [n] là nguồn trong [bảng tiêu chí](criteria.md). "Tự thêm": khôn
 | **BC8** Tone of voice | Giọng đọc, lời và nhạc hợp tone of voice trong guidelines? | Sai giọng thì không còn ra chất brand | Người | Âm thanh | Cảnh báo | Người xem thấy trái với tone of voice trong guidelines | Guidelines không nêu | BC8-1 | [27], áp dụng cho âm thanh: tự thêm |
 
 ### Output quality: so với chính video: kỹ thuật và thực tế
+
 | Tiêu chí | Câu hỏi | Vì sao cần | Ai chấm | Module | Mức cao nhất | Báo lỗi khi | Không báo khi | Mã lỗi | Nguồn |
 |---|---|---|---|---|---|---|---|---|---|
 | **Q1** Human anatomy | Mặt, tay, cơ thể không biến dạng? | Lỗi AI dễ bị nhận ra nhất | AI | Hình | Cảnh báo | Thừa, thiếu, dính ngón; mặt hoặc cơ thể biến dạng | Bị che, hoặc nhòe do chuyển động | Q1-1 | [6], [11] |
@@ -79,6 +85,7 @@ Số [n] là nguồn trong [bảng tiêu chí](criteria.md). "Tự thêm": khôn
 | **Q10** Audio-visual sync | Âm thanh khớp hình và chữ? | Lệch tiếng gây khó chịu ngay | Người | Âm thanh | Cảnh báo | Người xem thấy tiếng lệch với hành động hoặc miệng | Video chỉ có nhạc nền | Q10-1 | [2], [5], [7], [26] |
 
 ### Compliance: so với quy định nền tảng, bản quyền, an toàn
+
 | Tiêu chí | Câu hỏi | Vì sao cần | Ai chấm | Module | Mức cao nhất | Báo lỗi khi | Không báo khi | Mã lỗi | Nguồn |
 |---|---|---|---|---|---|---|---|---|---|
 | **CP1** Content safety | Không có nội dung gây hại, phản cảm? | Bị gỡ bài, hại uy tín | AI | Brief | Cảnh báo (phải xác nhận) | Có cảnh bạo lực, nhạy cảm, phản cảm | – | CP1-1 | [6] |

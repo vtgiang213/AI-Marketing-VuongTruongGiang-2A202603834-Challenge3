@@ -5,6 +5,7 @@
 Các bước đối chiếu bằng cách đọc mô tả lỗi mới làm một lượt, chưa kiểm lại lần hai.
 
 ## 1. Năm phép kiểm
+
 | # | Phép kiểm | Cách làm | Số đo | Mức đạt đề xuất | Kết quả đến nay |
 |---|---|---|---|---|---|
 | 1 | **Có bắt được lỗi không** | Chấm video đã có nhãn đúng/sai do người gán | Tỉ lệ bỏ sót | ≤ 10% | Bỏ sót 2/12 cảnh quảng cáo [5–45%], 1/20 video lỗi AI [1–24%], 0/10 video kém [0–28%] |
@@ -37,6 +38,7 @@ Hai phiên độc lập trên cùng video. Mỗi ô là số chỗ hỏng cả h
 Hai phiên được dùng theo hai cách: **Chặn** cần cả hai cùng báo, còn **Cảnh báo** lấy gộp của cả hai để ít bỏ sót. Chỗ hỏng được ghép bằng cách đọc mô tả và đối chiếu.
 
 ## 2. Dữ liệu
+
 | Bộ | Kiểm điều gì | Cỡ mẫu | Tiến độ |
 |---|---|---|---|
 | [Ad review [7]](https://arxiv.org/abs/2611.13178) | Sai logo, sản phẩm trong quảng cáo | 24 cảnh: 12 sai, 12 ổn | Xong |
@@ -151,6 +153,7 @@ Bắt thêm 3 cảnh, mất 1 cảnh (p ≈ 0,63), nên chưa kết luận đư�
 Muốn nói bỏ sót tối đa 10% với độ tin cậy 95% thì cần ít nhất **29 video có lỗi và không sót video nào**; đã sót thì cần nhiều hơn. 12 cảnh sai hiện có chưa đủ để khẳng định, dù kết quả tốt.
 
 ## 7. Lỗi của chính bộ chấm
+
 | Lỗi | Bằng chứng | Cách sửa |
 |---|---|---|
 | Báo cả lỗi nhỏ ở video tốt | 10/10 video tốt của VideoFeedback có ít nhất một lỗi | AI đề xuất mức phải sửa hoặc nên sửa, chỉ mức phải sửa mới giữ video lại |
@@ -162,6 +165,7 @@ Muốn nói bỏ sót tối đa 10% với độ tin cậy 95% thì cần ít nh�
 Mỗi lỗi sửa xong phải thử trên video mới trước khi thay bản đang dùng.
 
 ## 8. Luật v1.1: đề xuất, chưa đo
+
 | Chỗ sửa | v1 | v1.1 |
 |---|---|---|
 | Q4 Legibility | AI ước lượng từ ảnh cách nhau 0,5 giây | Code và OCR đo thời gian hiện, tương phản; người chốt |

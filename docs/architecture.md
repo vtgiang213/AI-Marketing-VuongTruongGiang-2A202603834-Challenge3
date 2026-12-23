@@ -37,6 +37,7 @@ Song song: **kiểm bộ chấm** bằng benchmark công khai và người chấ
 | 6–7. Sửa, kiểm lại | Chứng minh agent tốt lên | Chưa làm |
 
 ## 2. Trace lỗi: ba phần, nối bằng shot_id
+
 | Phần | Ghi gì | Ai ghi | Hiện trạng |
 |---|---|---|---|
 | **A. Tạo video** | session_id, phiên bản brief; từng shot: shot_id, giây bắt đầu và kết thúc trong video, prompt, reference, model, tham số, lần render, clip gốc trước khi dựng | Agent Dream | Xem được prompt và reference từng shot trong app, chưa nối vào phiếu lỗi |
@@ -67,6 +68,7 @@ Bốn nhóm BR, BC, Q, CP trả lời câu "so với cái gì", hợp để báo
 Nguồn [7] cũng làm vậy: mỗi câu hỏi một bộ chấm, mỗi bộ nhận đầu vào khác nhau. Trên 120 cảnh nhãn mù của họ, bộ chấm sản phẩm xem cả clip kèm ảnh gốc đạt AUC 0,84, bộ chỉ xem frame đầu 0,69, điểm chất lượng chung 0,48–0,57.
 
 ### Phân công
+
 | Bộ chấm | Loại | Chỉ được xem | Tiêu chí phụ trách | Loại model cần thử |
 |---|---|---|---|---|
 | **Đo** | Code | File video | BR5, CP3, CP5, Q9 | FFmpeg, OpenCV |
@@ -92,6 +94,7 @@ Số bộ được chạy phụ thuộc gói chấm ở phần 6.
 Bản hiện tại chạy hai phiên cho mọi tiêu chí. Bản mới chỉ chạy phiên thứ hai khi một tiêu chí **có quyền Chặn** mà AI chấm (BR3, BC1, BC5) bị báo lỗi. Hai phiên cùng báo và cùng chắc mới Chặn.
 
 ### Rủi ro
+
 | Rủi ro | Cách giữ |
 |---|---|
 | Mỗi bộ cố tìm lỗi nên tổng báo thừa tăng | Đo báo thừa riêng từng bộ; bộ nào dưới một nửa cảnh báo được người đồng ý thì sửa luật hoặc tắt |
@@ -106,6 +109,7 @@ So hai cấu hình trên **cùng video, cùng luật**: (A) một model chấm c
 - Sau đó mới thử model khác nhau cho từng bộ. Mẫu 24 cảnh chỉ thấy được khác biệt lớn.
 
 ### Giao việc cho model
+
 | Việc | Loại model | Lý do |
 |---|---|---|
 | Chuyển động, nối cảnh | Model nhận video trực tiếp | Ảnh cách nhau 0,5 giây dễ bỏ sót lỗi ngắn |
@@ -121,6 +125,7 @@ Cách chia ba gói là đề xuất cho v2. Chi phí và thời gian trong bản
 **Nguyên tắc:** việc rẻ làm trước, việc đắt chỉ làm khi cần. Luật chấm và mã lỗi giống nhau ở cả ba gói; chỉ khác số bộ chấm được chạy. Tiêu chí chưa chạy phải ghi "chưa kiểm", không ghi "đạt".
 
 ### Ba gói
+
 | | **Tiết kiệm** | **Tiêu chuẩn** | **Kỹ** |
 |---|---|---|---|
 | Dùng khi | Agent đang thử nhiều bản nháp | Bản định đưa cho người duyệt | Bản sắp đăng, có claim, giá, người nổi tiếng, hoặc ngân sách lớn |

@@ -1,6 +1,6 @@
 # Biết xem lại giây nào và sửa khâu nào trước khi gửi duyệt
 
-**Bộ đánh giá video thương hiệu do AI tạo** · Vương Trường Giang · Challenge 3
+Vương Trường Giang · Challenge 3
 
 ![Cùng một xe, tem 1555 ở giây 7,0 và giây 16,8](images/garbled-text.jpg)
 
@@ -12,7 +12,8 @@ Có sẵn 5 video Vita Dream công khai. Bấm vào lỗi để nhảy tới đ�
 [Báo cáo 7 lỗi thật](demo/error-report.html) · [RUBRIC](docs/rubric.md) · [Kiến trúc](docs/architecture.md) · [Kiểm chứng](docs/validation.md)
 
 ## Dùng ở đâu trong công việc
-| | |
+
+| Câu hỏi | Trả lời |
 |---|---|
 | **Ai dùng** | Người làm video với agent, trước khi gửi bản render cho người duyệt |
 | **Bước nào** | Sau khi render, trước khi duyệt đăng |
@@ -45,6 +46,7 @@ Mỗi lỗi thành một phiếu: trace, mô tả, khâu nghi gây ra, đề xu�
 **Đề nghị với Dream:** gắn `shot_id`, prompt, reference và model vào từng phiếu. Bộ đánh giá biết lỗi ở giây nào; trace cho biết shot đó được tạo ra sao, từ đó xác định được khâu gây ra.
 
 ## Ba gói theo chi phí
+
 | Gói | Model | Chi phí mỗi video | Dùng khi |
 |---|---|---|---|
 | Tiết kiệm | Code + Qwen3.8 Omni-Flash | $0,007 | Bản nháp. Rẻ nhất nhưng không nhanh hơn, trung vị 119 giây. Báo ít, nhưng không báo nhầm cảnh nào trong 12 cảnh ổn |
