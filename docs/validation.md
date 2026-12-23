@@ -143,6 +143,7 @@ Giới hạn của phép so này:
 - Opus được tự phóng to từng vùng, còn năm model kia thì không. Một phần chênh lệch có thể đến từ đây.
 - Bảy lỗi đã xác nhận do Opus tìm ra trước, nên cột đó có lợi cho Opus.
 - Ba model có giá cao hơn được thêm vào sau khi thấy hai model rẻ nhất bỏ sót nhiều. Prompt và cách tính không đổi.
+- Kết quả 4/7 của Helium đến từ một lượt chấm. Khi chấm lại video Green SM dọc qua công cụ với brief chi tiết hơn, Helium bỏ sót lỗi 1555. Do đó, user vẫn cần xem hết video kể cả khi AI không báo lỗi.
 - Một lượt Helium chạy ở hạng giá rẻ, bằng nửa giá thường.
 - Việc đối chiếu cảnh báo với bảy lỗi mới làm một lượt. Các bước đối chiếu khác trên trang này cũng vậy, chưa được kiểm lại lần hai.
 

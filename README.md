@@ -83,8 +83,17 @@ Một số nguyên tắc khi thiết kế:
 - Kết quả so sánh model có ổn định trên mẫu lớn không: hiện mới thử trên 12 scene lỗi và 12 scene đạt. Riêng cách thêm frame 1280 px và sửa prompt mới chạy một lượt.
 - Bộ đánh giá có bỏ sót dưới 10% lỗi không: chưa đạt. Model tốt nhất vẫn sót 2/12 scene lỗi, tức khoảng 17%.
 - Bộ đánh giá có bắt được lỗi âm thanh và chữ tiếng Việt không: chưa đo, vì các benchmark đã dùng không đo hai phần này.
+- Bộ đánh giá có bắt lỗi ổn định không: chưa. Khi chấm lại video Green SM dọc với brief chi tiết hơn, Helium bỏ sót lỗi 1555 đã bắt được ở lần trước.
 
-Bước tiếp theo là [thử trong một tuần](docs/validation.md#9-đề-xuất-thử-trong-một-tuần) với các bản sắp gửi duyệt.
+## Các hướng cải tiến bộ đánh giá chưa kịp thử
+Điểm yếu lớn nhất hiện tại là phần tìm lỗi hình ảnh phụ thuộc vào model. Do đó, 3 hướng đầu tập trung cải tiến bộ đánh giá, còn hướng thứ 4 kiểm tra xem kết quả chấm có giúp agent tốt lên không. Các ngưỡng chỉ là giả định ban đầu.
+
+| Hướng | Vấn đề cần sửa | Cách làm | Khi nào coi là đạt |
+|---|---|---|---|
+| 1. So chữ bằng OCR | Model lúc thấy, lúc không thấy lỗi 1555 | OCR 4 frame mỗi giây, tracking từng vùng chữ, so chuỗi ký tự giữa các timestamp. Chữ lệch thì code tự tạo Warning. [Chi tiết](docs/architecture.md#9-so-chữ-giữa-các-timestamp-bằng-ocr) | Bắt được lỗi 1555 ở 5/5 lần chạy, không tăng false positive trên 12 scene đạt |
+| 2. So với brand assets | Chưa có ảnh gốc nên không chấm được logo, sản phẩm, font | Dream gửi logo và ảnh sản phẩm. Object detection crop vật thể trong video, sau đó gửi cặp ảnh gốc và ảnh crop cho VLM so | AUC trên 24 scene Ad review cao hơn 0,80, là mức của Opus khi không có ảnh gốc. Mốc tham khảo là 0,88 của bộ chấm có ảnh gốc |
+| 3. Chấm hai lượt | Hai lần chấm có thể ra kết quả khác nhau | Chạy Helium hai lượt độc lập rồi gộp cảnh báo. Chi phí khoảng \$0,07 mỗi video, vẫn dưới mức \$0,20 | Recall cao hơn 6/12 và false positive không quá 3/12 |
+| 4. A/B test agent | Chưa biết sửa agent theo lỗi có làm video tốt hơn không | Sửa một khâu, bắt đầu từ Reference. Render 10 brief bằng agent cũ và mới, user chấm blind. Chi phí render khoảng \$94 theo giá Vingroup | Số lỗi Reference giảm, các lỗi khác không tăng |
 
 ---
 Chi tiết: [45 mã lỗi](docs/error-codes.md) · [Nguồn của tiêu chí](docs/criteria.md) · [Cơ sở chọn tiêu chí](docs/criteria-rationale.md) · [Luật chấm](docs/scoring-rules.md)

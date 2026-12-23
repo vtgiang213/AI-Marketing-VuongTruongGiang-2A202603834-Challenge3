@@ -309,3 +309,15 @@ Yêu cầu sửa ghi rõ shot nào và việc cần làm: sửa text layer, dự
 - AI không biết chi tiết nào là cố ý. Trên video Green SM, nhiều model cùng báo dòng "Pick up Kimo at the Outrigger Canoe Club" là sai nội dung, nhưng đây là chi tiết cố ý. Do đó, brief nên ghi trước các chi tiết cố ý. Nếu brief chưa ghi thì user chốt "Không phải lỗi", và lựa chọn đó được xuất ra để chỉnh bộ đánh giá.
 - AI cần đọc ý đồ video trước khi chấm. Ban đầu bộ đánh giá báo lỗi một transition kiểu lướt, nhưng khi xem lại thì đó là transition bình thường.
 - Lỗi phải sửa và lỗi nên sửa cần được tách riêng. Với một số lỗi nhỏ, sửa hay không là do user quyết định.
+
+## 9. So chữ giữa các timestamp bằng OCR
+Hướng này chưa kịp thử. Mục đích là để code tìm ra lỗi chữ bị biến dạng, thay vì chờ model tự nhận ra. Các ngưỡng chỉ là giả định ban đầu.
+
+1. Cắt 4 frame mỗi giây ở độ phân giải gốc, sau đó chạy OCR để lấy chữ, vị trí và confidence.
+2. Tracking từng vùng chữ qua các frame trong cùng một shot. Giữa hai shot, ghép các vùng chữ nằm trên cùng loại vật thể, ví dụ tem sau xe.
+3. Bỏ các vùng không đủ rõ để so: chữ cao dưới 20 px, bị mờ do chuyển động (đo bằng variance of Laplacian), hoặc bị che một phần.
+4. Lấy chuỗi có confidence cao nhất làm chuẩn. Nếu brief đã ghi chữ đúng, ví dụ số 1555, thì dùng brief làm chuẩn.
+5. So các frame còn lại với chuẩn bằng edit distance. Nếu ít nhất 3 frame liên tiếp lệch trên 20% ký tự thì code tạo Warning kèm timestamp và hai ảnh crop.
+6. VLM xem hai ảnh crop để mô tả lỗi, user là người chốt.
+
+Cách này không bắt được các lỗi không có chữ như bánh xe không quay hay giày giống Nike. Các lỗi đó vẫn phải nhờ VLM và user.
