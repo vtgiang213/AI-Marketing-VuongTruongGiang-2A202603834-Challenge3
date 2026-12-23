@@ -1,0 +1,19 @@
+{
+ "brand": "Vinhomes Global Gate Hạ Long",
+ "platform": null,
+ "purpose": "organic",
+ "duration": {
+  "value": 14,
+  "hard": false
+ },
+ "aspect_ratio": "16:9",
+ "audio_required": true,
+ "lufs": -16,
+ "intent": "Gợi nhịp sống ở Global Gate bằng các cảnh đời thường lấy từ key visual, cảnh cuối chuyển mượt vào key visual và thông điệp.",
+ "requirements": [
+  "Cảnh theo thứ tự: chèo kayak trên hồ, sân golf, cầu gỗ, gia đình ba thế hệ, vào key visual, thông điệp",
+  "Kết bằng logo và thông điệp"
+ ],
+ "copy": null,
+ "note": "Tóm tắt từ trang case công khai, không phải brief gốc đầy đủ"
+}

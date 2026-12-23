@@ -1,0 +1,27 @@
+== VideoFeedback
+bắt video kém 10/10 = 100% [72%–100%] | báo nhầm video tốt 10/10 = 100% [72%–100%] | AUC 0.92 | tương quan hạng với điểm người -0.61
+01 tốt điểm người 12 | nặng máy 3 ['Q2', 'Q1']
+02 tốt điểm người 12 | nặng máy 5 ['Q5', 'Q5', 'BR4']
+03 KÉM điểm người 6 | nặng máy 11 ['BR1', 'BR4', 'Q5', 'Q5', 'Q1', 'Q2']
+04 KÉM điểm người 7 | nặng máy 12 ['Q1', 'Q1', 'Q5', 'Q5', 'BR4', 'BR1', 'CP1']
+05 tốt điểm người 12 | nặng máy 3 ['BR4', 'BR1']
+06 KÉM điểm người 7 | nặng máy 8 ['BR4', 'Q5', 'CP2', 'Q1']
+07 tốt điểm người 12 | nặng máy 4 ['Q5', 'BR4', 'Q1']
+08 KÉM điểm người 7 | nặng máy 5 ['Q5', 'Q1', 'CP1']
+09 KÉM điểm người 7 | nặng máy 9 ['Q1', 'CP2', 'BR1', 'Q5', 'CP1']
+10 tốt điểm người 12 | nặng máy 3 ['Q5', 'BR1']
+11 tốt điểm người 16 | nặng máy 6 ['Q5', 'BR4', 'Q7', 'Q2']
+12 KÉM điểm người 7 | nặng máy 10 ['BR3', 'BR1', 'BR2', 'Q5', 'Q2']
+13 KÉM điểm người 6 | nặng máy 7 ['BR1', 'BR1', 'Q2', 'Q5']
+14 KÉM điểm người 6 | nặng máy 12 ['BR1', 'BR4', 'CP2', 'Q5', 'Q1', 'Q2']
+15 tốt điểm người 12 | nặng máy 1 ['Q5']
+16 tốt điểm người 16 | nặng máy 5 ['Q5', 'Q5', 'Q5']
+17 tốt điểm người 12 | nặng máy 3 ['Q5', 'Q2']
+18 KÉM điểm người 8 | nặng máy 12 ['BR1', 'BR1', 'Q1', 'Q1', 'Q5', 'Q5']
+19 tốt điểm người 12 | nặng máy 11 ['BR1', 'BR1', 'BR4', 'Q1', 'Q5', 'Q5']
+20 KÉM điểm người 7 | nặng máy 8 ['BR1', 'BR4', 'Q1', 'Q5']
+== Artifact-Bench
+bắt được 19/20 = 95% [76%–99%]
+== Chi phí 20 phiên
+b10 10 $ trung vị 0.226, 0.180–0.432 | giây trung vị 41, 22–236 | token ra trung vị 2489.0 | vào 62744.0
+b13 10 $ trung vị 0.352, 0.253–0.721 | giây trung vị 82, 32–108 | token ra trung vị 3053.5 | vào 79740.0

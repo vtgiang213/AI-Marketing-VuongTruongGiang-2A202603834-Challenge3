@@ -1,0 +1,20 @@
+{
+ "brand": "Green SM",
+ "platform": null,
+ "purpose": "organic",
+ "duration": {
+  "value": 34,
+  "hard": false
+ },
+ "aspect_ratio": "16:9",
+ "audio_required": true,
+ "intent": "Bắt trend GTA 6: một ngày làm việc của tài xế Green SM, trình bày như game thế giới mở, nhiệm vụ là giúp đỡ mọi người.",
+ "requirements": [
+  "Bắt trend trong vài ngày",
+  "Không bạo lực, không phạm luật, không dùng tài sản nào của game",
+  "Lớp HUD giống game, nội dung là của Green SM",
+  "Cảnh theo thứ tự: ra xe, nhận yêu cầu chuyến mới, nhặt cam, giao hàng, đẩy xe cam, lái xe ven sông"
+ ],
+ "copy": null,
+ "note": "Tóm tắt từ trang case công khai, không phải brief gốc đầy đủ"
+}

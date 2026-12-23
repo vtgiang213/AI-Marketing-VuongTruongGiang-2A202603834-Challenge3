@@ -1,0 +1,5 @@
+evaluator/runs/
+__pycache__/
+*.mp4
+*.webm
+.env

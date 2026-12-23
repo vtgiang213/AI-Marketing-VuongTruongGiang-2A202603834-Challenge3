@@ -1,0 +1,4 @@
+title: Bộ đánh giá video thương hiệu do AI tạo
+theme: jekyll-theme-primer
+plugins:
+  - jekyll-relative-links

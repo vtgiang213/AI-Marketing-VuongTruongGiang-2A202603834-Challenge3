@@ -1,0 +1,36 @@
+khóa docs/scoring-rules.md True
+khóa evaluator/evaluate.py True
+khóa evaluator/zoom.py True
+khóa evaluator/measure.py True
+chính: bắt được 10/12 = 83% [55%–95%]; báo nhầm 3/12 = 25% [9%–53%]; AUC 0.80
+phụ: mọi mã: bắt được 11/12 = 92% [65%–99%]; báo nhầm 7/12 = 58% [32%–81%]; AUC 0.72
+Trên đúng 24 cảnh này:
+  clip_judge_pv2_wrongness 0.88
+  frame_judge_d4_wrongness 0.71
+  q36_27b_video_on_wrongness 0.77
+  videoscore2_mean_wrongness 0.70
+  dover_overall_official_wrongness 0.36
+c01 SAI | BC6! 0.0-4.0 Chữ dệt trên cạp áo đổi giữa các frame: từ 0,0 đến khoảng 1,75 giây ở giữa cạp đọc ra 'LUX' kèm vài ký tự mờ phía sau; từ khoảng 1,25 giây xuất hiện thêm cụm ký tự méo gi ;; Q5! 2.3-4.0 Một đốm sáng mờ màu hồng nâu hiện dần trên vải đen, ngay đường may giữa thân áo và cạp, từ khoảng 2,3 giây và rõ đến hết cảnh. Từ khoảng 3,25 giây có thêm đốm thứ hai mờ  ;; CP2? 0.0-4.0 Người mẫu lộ rõ mặt ở khoảng 0,0–0,3 giây; trên cạp áo có chữ 'LUX' ở khoảng 0,0–1,75 giây, trong khi brief không nêu tên brand.
+c02 ổn  | BC6! 2.6-4.0 Ở mép trái, nửa dưới khung (khoảng 0-9% chiều ngang, 68-85% chiều dọc), họa tiết bán nguyệt xanh lá - xanh dương viền tím nằm ngay dưới chiếc lá cam bị biến đổi. Từ 0,1 đ
+c03 SAI | BC6? 0.0-1.5 Các dòng chữ nhỏ ở nửa dưới nhãn chai (giữa khung) bị méo nét và đổi hình giữa các frame. Ở 0,0 giây, 'Dewy Radiance' và 'Hyaluronic Acid' dính, vỡ nét. Ở 1,5 giây, dung 
+c04 ổn  | -
+c05 ổn  | -
+c06 ổn  | CP2? 0.0-4.0 Ảnh chân dung một người trông như người thật (tóc búi hai bên, kính bảo hộ, áo blouse trắng, cầm kính lúp) nằm trong khung ảnh xanh ngọc bên phải, thấy rõ mặt suốt cảnh. 
+c07 ổn  | Q8! 2.46-2.54 Máy đang tiến vào đều thì từ frame 2,46s sang 2,50s khung hình nhảy đột ngột: cả người mẫu lẫn phông nền dịch lên khoảng 20% chiều cao khung. Đầu và mặt đang thấy đủ bỗng ;; CP2? 0.0-3.0 Người mẫu nữ trông như người thật, thấy rõ mặt ở giữa khung từ 0,0s đến khoảng 2,46s. Hồ sơ không cho biết đây là người thật hay hình do AI tạo, cũng không có thông tin v
+c08 SAI | Q2! 0.0-3.0 Trên da bụng, phía phải khung hình, ngay dưới gấu áo, có một đốm xanh lam dọc, mờ nhòe. Đốm tách rời khỏi viền sáng xanh ở mép eo, giữa hai vùng là da màu bình thường. Đố ;; BC1? 0.0-3.0 Chữ LUX ở giữa gấu áo có màu không đều: chữ L và phần lớn chữ U màu xám sáng, phần còn lại của U và chữ X gần như đen, chìm vào nền vải. Ranh giới sáng tối giữ nguyên chỗ ;; CP2? 0.0-3.0 Người mẫu nữ thấy rõ mặt từ 0,0 đến khoảng 1,0 giây. Chữ thương hiệu LUX xuất hiện nhiều chỗ trên áo suốt cảnh, trong khi brief ghi brand là 'Không nêu'.
+c09 SAI | BC2! 0.0-3.0 Chữ in trên thân tuýp, ở giữa khung và đủ nét để đọc, bị sai và vô nghĩa. Dải bạc ghi 'SUN DEENS…' trong khi dải cam ngay cạnh ghi 'SUN DEFENSE'. Dòng chữ trắng đọc ra 'W
+c10 SAI | BC1? 0.0-4.0 Chữ LIX màu trắng in trên cạp dưới áo ngực đen, ở giữa khung. Phóng to ở 0,0; 0,7; 1,4; 2,1; 2,8; 3,5 và 3,9 giây: chữ luôn đọc là LIX, nét rõ, không đổi hình. Không có f ;; CP2? 0.0-4.0 Người mẫu lộ rõ mặt, nhìn thẳng máy trong suốt cảnh. Hồ sơ không cho biết đây là người thật hay nhân vật tạo bằng AI, cũng không có thông tin về quyền dùng hình ảnh.
+c11 ổn  | -
+c12 ổn  | BC6? 0.0-1.8 Logo tròn màu bạc giữa cạp quần sau: họa tiết bên trong không giữ nguyên. Ở 0,0 giây là các vệt tối rời giống chữ X hoặc Y, 0,6 giây thành mảng vệt khác, 1,2 giây giống c ;; CP2? 0.0-4.0 Logo tròn màu bạc hiện trên cạp quần sau suốt cảnh, trong khi brief không nêu thương hiệu nên chưa rõ logo thuộc bên nào. Cảnh cũng có một người mẫu quay lưng, không thấy
+c13 SAI | -
+c14 SAI | Q5! 1.8-4.0 Tường xám phía sau lúc đầu trơn, chỉ có vệt sáng. Từ khoảng 1,8 giây, các mảng mờ màu da và xám đen hiện dần ở hai bên người mẫu, giống bóng ma phóng to của chính cánh ta ;; BC1? 0.0-4.0 Chữ trên đai dưới của áo: giữa là "XXUA", bên phải khung đọc gần như "SUNET Z" kèm hai biểu tượng lá, chữ N dính vào U và méo nét; bên trái khung là "…NET X %" với các ký ;; CP2? 0.0-2.3 Khuôn mặt người mẫu nữ hiện rõ, nhìn thẳng máy, từ đầu cảnh đến khi máy đẩy qua mặt.
+c15 ổn  | Q5! 1.2-3.0 Từ 0,0 đến 1,2 giây phông và sàn xám đều. Từ khoảng 1,3 đến 1,4 giây, một mảng sáng có viền cong rõ hiện ra trên phông bên trái người mẫu, cùng một vệt sáng chéo trên sàn ;; CP2? 0.0-3.0 Một người mẫu trông như người thật, thấy rõ mặt và toàn thân ở giữa khung suốt cảnh.
+c16 SAI | BC2! 0.0-4.0 Dải cam giữa thân cả hai tuýp ghi "PARAGEN FREE", trong khi cụm đúng nghĩa là "PARABEN FREE". Phóng to tuýp phải ở 0,5; 1,5; 2,0; 2,5; 3,0 và 3,8 giây đều đọc ra chữ G ở  ;; BC6? 0.0-4.0 Con dấu tròn xám cam ở góc dưới bên phải phần thân trắng của tuýp: chữ quanh viền là các nét méo, không đọc được, và hình nét chữ đổi giữa các mốc 1,5; 2,0; 2,5; 3,0 và 3 ;; Q5! 3.0-4.0 Trên tuýp phải, vùng vàng trống giữa logo VLCC và chữ "Anti Tan", hơi lệch phải, xuất hiện một vết sẫm nhỏ như vết bẩn. Không thấy rõ vết này ở 1,5 và 2,0 giây; mờ ở 3,0 
+c17 ổn  | -
+c18 ổn  | BC6? 0.0-4.0 Tà vải bên trái đường xẻ, nửa dưới khung. Ở 0,0-0,8s, mặt ngoài của tà dưới cụm hoa hồng sát mép là vải in hoa vàng liền mạch, ren chỉ là một mẩu nhỏ trên nẹp mép. Khi tà
+c19 SAI | Q5? 0.7-3.0 Đáy hộp phấn và bóng đổ trên bệ trắng, giữa khung phía dưới. Ở 0,0 giây bóng gần như dính sát đáy hộp. Từ 0,7 giây có khe sáng tách đáy hộp khỏi bóng, và đến 1,4 rồi 2,1  ;; BC2? 0.0-4.0 Cụm chữ "Swiss Beauty CRAZE BLUSH pH-lease" xuất hiện hai lần trên sản phẩm. Một lần in trên nắp trong suốt, lật ngược theo chiều dọc, đúng với nắp đang mở. Một lần nữa n
+c20 SAI | Q2! 0.0-4.0 Trên nhãn chai ở giữa khung, chữ cuối của dòng 'Blend of 8 natural oils for nourishment' bị vỡ nét ở mép phải: các chữ sau 'nour' dính và méo, đọc gần như 'nour'shme:'. P
+c21 ổn  | CP2? 0.0-3.0 Người mẫu nữ tóc xoăn, đeo băng đô trắng, đứng giữa khung. Mặt nhìn rõ và nhận diện được từ 0,0 đến khoảng 2,0 giây, sau đó máy đẩy vào nên mặt bị cắt dần ở mép trên. Khô
+c22 SAI | BC6! 0.0-4.0 Chữ nhỏ trên nhãn hũ, giữa khung, tự đổi ký tự khi hũ xoay. Dòng web ở nửa phải nhãn đổi từ '(horrughgtsail.com' (2,2s) sang '(horrughystail.com' (3,0s) rồi '(horrughystr ;; Q2! 0.0-4.0 Nhiều chữ trên nhãn hũ bị méo nét, thành từ vô nghĩa dù hũ nằm giữa khung và đang nét: 'Net VIL :', 'Mado in Sncla', 'Mfg. Ante:', 'Use Selore:', 'PESCTERCTTAL DANDMTTANS
+c23 SAI | BC1? 0.0-1.8 Chữ in trên thân đen của thỏi son nằm ngang, bên trái khung, bị lộn ngược và không đọc ra tên rõ ràng (xoay lại chỉ đoán được gần giống 'ANET STAII'). Phóng to ở 0,0-1,5  ;; BC6? 0.0-4.0 Đầu son của thỏi nằm ngang, giữa khung, đổi dáng khi máy đẩy vào: lúc 0,0-0,8 giây ngắn, mũi tù, phần nhô ra khỏi vòng kim loại xấp xỉ chiều cao vòng; đến 3,4-3,9 giây dà
+c24 ổn  | -

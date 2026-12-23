@@ -1,0 +1,38 @@
+Gốc (video + ảnh cắt nhỏ): bắt 6/12 [25%–75%], báo nhầm 1/12 [1%–35%], thiếu 0 cảnh, trung vị $0.0173 và 22.5 giây
+Thêm ảnh nét: bắt 8/12 [39%–86%], báo nhầm 0/11 [0%–26%], thiếu 1 cảnh, trung vị $0.0275 và 22.5 giây
+Số ảnh nét mỗi cảnh: 5
+
+Từng cảnh (nhãn, gốc, ảnh nét):
+c01 lỗi  báo  báo
+c02 sạch -    -
+c03 lỗi  -    báo
+c04 sạch -    -
+c05 sạch -    -
+c06 sạch -    -
+c07 sạch -    -
+c08 lỗi  báo  báo
+c09 lỗi  -    báo
+c10 lỗi  báo  báo
+c11 sạch -    -
+c12 sạch báo  -
+c13 lỗi  -    -
+c14 lỗi  báo  báo
+c15 sạch -    -
+c16 lỗi  -    -
+c17 sạch -    -
+c18 sạch -    -
+c19 lỗi  -    -
+c20 lỗi  báo  -
+c21 sạch -    -
+c22 lỗi  -    báo
+c23 lỗi  báo  báo
+c24 sạch -    thiếu
+
+Cảnh đổi kết luận:
+c03: bắt thêm | bản ảnh nét BC6 0.0-4.0s, sure=True: Chi tiết chữ in trên chai thay đổi độ méo/hình dáng ký tự khi máy quay tiến gần từ 0.00s đến 2.00s.
+c09: bắt thêm | bản ảnh nét BC2 0.0-2.96s, sure=True: Chữ in trên thân tuýp ở các mốc 0.00s, 1.00s, 2.00s bị sai chính tả và vô nghĩa: 'WITH HULEESKIN EXTRACT', 'Weeslies sway Inpurtites', 'SUN DEENSE' (và logo 'VICC').
+c12: hết báo nhầm | bản gốc BC1 0.0-4.0s, sure=False: Có logo tròn nhỏ màu sáng ở chính giữa phía sau cạp quần xuyên suốt video.
+c20: mất | bản gốc BC1 0.0-4.0s, sure=False: Trên thân chai có tên thương hiệu 'USTRAA' và logo chữ 'A' trong khung vuông.
+c22: bắt thêm | bản ảnh nét BC6 0.0-3.96s, sure=True: Chữ in trên nhãn sản phẩm bị lỗi AI vô nghĩa và biến dạng ở cả 5 ảnh nét (ví dụ: 'Net VIL', 'Hapally Unmerried', 'PESCTECTTAL DANCMTTANS', 'UST866.com', 'horrughystraa.com').
+
+Chi mới theo sổ: $0.6764 (24 lượt gọi). Tổng sổ $3.3646, trước khi chạy $2.6881

@@ -1,0 +1,22 @@
+{
+ "brand": "Vita Dream",
+ "platform": null,
+ "purpose": "organic",
+ "duration": {
+  "value": 36,
+  "hard": false
+ },
+ "aspect_ratio": "16:9",
+ "audio_required": true,
+ "intent": "Cả một văn phòng thập niên 1980 phát cuồng vì Black Friday. Chữ to, nghiêng, chớp, hỗn loạn vui vẻ là cố ý.",
+ "requirements": [
+  "Mời một người bạn, cả hai nhận 100.000 credits, tối đa 10 bạn",
+  "Kêu gọi hành động: \"YOUR DEAL AWAITS\"",
+  "Font SVN-Gilroy, màu nhấn #FF0060",
+  "Màn kết ghi điều khoản ưu đãi, mỗi đoạn chữ đứng yên đủ 2 giây"
+ ],
+ "copy": [
+  "YOUR DEAL AWAITS"
+ ],
+ "note": "Tóm tắt từ trang case công khai, không phải brief gốc đầy đủ"
+}

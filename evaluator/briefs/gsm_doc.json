@@ -1,0 +1,24 @@
+{
+ "brand": "Green SM",
+ "platform": null,
+ "purpose": "organic",
+ "duration": {
+  "value": 19,
+  "hard": false
+ },
+ "aspect_ratio": "9:16",
+ "audio_required": true,
+ "intent": "Bắt trend GTA 6: tài xế Tài đón Mrs Tư ở chợ Bến Thành, trong một Sài Gòn trông như game thế giới mở. Hài hước, vui, không quá đà.",
+ "requirements": [
+  "Xe xanh luôn đi trong làn, không lạng lách, không tạt đầu, xi nhan khi tấp vào hoặc ra lề, dừng trước vạch khi đèn đỏ",
+  "Tài xế và khách thắt dây an toàn",
+  "Mọi người đi xe máy trong khung đội mũ bảo hiểm",
+  "Không có xe cảnh sát",
+  "Không đưa tên game, logo, font, UI, nhạc hay nhân vật có thật của game nào lên màn hình; HUD, banner, font tự thiết kế theo brand",
+  "Không cận mặt tài xế hay khách",
+  "Ngôn ngữ máy là camera gameplay: sau lưng nhân vật khi đi bộ, đuổi sau đuôi xe khi lái",
+  "Giữ đúng tem xe và biển số trên mọi cảnh"
+ ],
+ "copy": null,
+ "note": "Tóm tắt từ trang case công khai, không phải brief gốc đầy đủ"
+}

@@ -1,0 +1,45 @@
+
+## 120 cảnh
+clip_judge_8frames                 bắt 25/29 [69%-95%]    báo nhầm 35/91 [29%-49%]    AUC 0.80
+qwen25vl_7b_stills (119)           bắt 0/29 [0%-12%]      báo nhầm 3/90 [1%-9%]       AUC 0.48
+qwen25vl_32b_awq_stills            bắt 7/29 [12%-42%]     báo nhầm 2/91 [1%-8%]       AUC 0.60
+qwen25vl_7b_video (119)            bắt 0/29 [0%-12%]      báo nhầm 6/90 [3%-14%]      AUC 0.49
+qwen25vl_32b_awq_video             bắt 3/29 [4%-26%]      báo nhầm 2/91 [1%-8%]       AUC 0.57
+q35_9b_frames8_on                  bắt 25/29 [69%-95%]    báo nhầm 71/91 [68%-85%]    AUC 0.67
+q35_9b_video_on                    bắt 28/29 [83%-99%]    báo nhầm 71/91 [68%-85%]    AUC 0.69
+q36_27b_frames8_on (119)           bắt 23/29 [62%-90%]    báo nhầm 51/90 [46%-66%]    AUC 0.72
+q36_27b_video_on                   bắt 21/29 [54%-85%]    báo nhầm 48/91 [43%-63%]    AUC 0.67
+q35_9b_frames8_off                 bắt 16/29 [38%-72%]    báo nhầm 47/91 [42%-62%]    AUC 0.54
+q35_9b_video_off                   bắt 14/29 [31%-66%]    báo nhầm 30/91 [24%-43%]    AUC 0.60
+q36_27b_frames8_off                bắt 17/29 [41%-74%]    báo nhầm 19/91 [14%-30%]    AUC 0.73
+q36_27b_video_off                  bắt 15/29 [34%-69%]    báo nhầm 15/91 [10%-25%]    AUC 0.68
+q35_9b_frames8_on_seed1            bắt 26/29 [74%-96%]    báo nhầm 69/91 [66%-83%]    AUC 0.65
+q35_9b_video_on_seed1              bắt 26/29 [74%-96%]    báo nhầm 69/91 [66%-83%]    AUC 0.60
+q36_27b_frames8_off HOẶC 27b_video_on bắt 24/29 [65%-92%]    báo nhầm 51/91 [46%-66%]    
+q35_9b_video_on HOẶC 27b_video_on  bắt 29/29 [88%-100%]   báo nhầm 78/91 [77%-91%]    
+
+## 24 cảnh đã chấm bằng Opus
+clip_judge_8frames                 bắt 10/12 [55%-95%]    báo nhầm 3/12 [9%-53%]      AUC 0.81
+qwen25vl_7b_stills                 bắt 0/12 [0%-24%]      báo nhầm 1/12 [1%-35%]      AUC 0.38
+qwen25vl_32b_awq_stills            bắt 6/12 [25%-75%]     báo nhầm 0/12 [0%-24%]      AUC 0.71
+qwen25vl_7b_video                  bắt 0/12 [0%-24%]      báo nhầm 1/12 [1%-35%]      AUC 0.42
+qwen25vl_32b_awq_video             bắt 3/12 [9%-53%]      báo nhầm 0/12 [0%-24%]      AUC 0.57
+q35_9b_frames8_on                  bắt 10/12 [55%-95%]    báo nhầm 9/12 [47%-91%]     AUC 0.72
+q35_9b_video_on                    bắt 11/12 [65%-99%]    báo nhầm 8/12 [39%-86%]     AUC 0.82
+q36_27b_frames8_on (23)            bắt 10/12 [55%-95%]    báo nhầm 7/11 [35%-85%]     AUC 0.81
+q36_27b_video_on                   bắt 10/12 [55%-95%]    báo nhầm 5/12 [19%-68%]     AUC 0.77
+q35_9b_frames8_off                 bắt 10/12 [55%-95%]    báo nhầm 5/12 [19%-68%]     AUC 0.73
+q35_9b_video_off                   bắt 8/12 [39%-86%]     báo nhầm 1/12 [1%-35%]      AUC 0.82
+q36_27b_frames8_off                bắt 9/12 [47%-91%]     báo nhầm 3/12 [9%-53%]      AUC 0.78
+q36_27b_video_off                  bắt 8/12 [39%-86%]     báo nhầm 4/12 [14%-61%]     AUC 0.72
+q35_9b_frames8_on_seed1            bắt 10/12 [55%-95%]    báo nhầm 9/12 [47%-91%]     AUC 0.69
+q35_9b_video_on_seed1              bắt 11/12 [65%-99%]    báo nhầm 9/12 [47%-91%]     AUC 0.68
+Opus v1                            bắt 10/12 [55%-95%]    báo nhầm 3/12 [9%-53%]      
+q35_9b_video_on HOẶC Opus          bắt 12/12 [76%-100%]   báo nhầm 9/12 [47%-91%]     
+q35_9b_video_on báo, Opus xác nhận bắt 9/12 [47%-91%]     báo nhầm 2/12 [5%-45%]      
+q36_27b_video_on HOẶC Opus         bắt 11/12 [65%-99%]    báo nhầm 8/12 [39%-86%]     
+q36_27b_video_on báo, Opus xác nhận bắt 9/12 [47%-91%]     báo nhầm 0/12 [0%-24%]      
+q36_27b_frames8_off HOẶC Opus      bắt 11/12 [65%-99%]    báo nhầm 6/12 [25%-75%]     
+q36_27b_frames8_off báo, Opus xác nhận bắt 8/12 [39%-86%]     báo nhầm 0/12 [0%-24%]      
+q35_9b_frames8_on lặp lại: cùng kết luận 95 /120; cảnh bị báo trùng 83 / 108
+q35_9b_video_on lặp lại: cùng kết luận 94 /120; cảnh bị báo trùng 84 / 110
