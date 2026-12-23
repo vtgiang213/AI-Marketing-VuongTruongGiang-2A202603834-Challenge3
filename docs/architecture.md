@@ -13,7 +13,7 @@ v1 dùng CLI để thử nhanh, không phải viết phần gọi model. Bản s
 ```
 ĐẦU VÀO   video + brief (có ý đồ) + brand assets + hồ sơ nền tảng + trace của agent
    |
-1. ĐO     code: thời lượng, khung hình, âm lượng, đứng hình, nhấp nháy
+1. KIỂM   code: thời lượng, khung hình, âm lượng, đứng hình, nhấp nháy
 2. CHẤM   AI: hai phiên độc lập, chọn mã lỗi, nêu giây và căn cứ
 3. LUẬT   code: loại phát hiện thiếu căn cứ, xếp Chặn / Cảnh báo
 4. CHỐT   người: xem đoạn được chỉ, trả lời phải sửa / nên sửa / không phải lỗi
@@ -29,7 +29,7 @@ Song song: **kiểm bộ chấm** bằng benchmark công khai và người chấ
 
 | Phần | Vì sao tách riêng | Hiện trạng |
 |---|---|---|
-| 1. Đo | Con số thì không để AI đoán | Có code |
+| 1. Kiểm thông số | Con số thì không để AI đoán | Có code |
 | 2. Chấm | Hai phiên không thấy nhau mới biết AI có ổn định không | Có, qua CLI; chưa tự chọn mã lỗi |
 | 3. Luật | AI không được tự ra kết luận | Có code, có bài thử |
 | 4. Chốt | Ý đồ và mức chấp nhận là việc của người | Có phiếu |
@@ -71,7 +71,7 @@ Nguồn [7] cũng làm vậy: mỗi câu hỏi một bộ chấm, mỗi bộ nh�
 
 | Bộ chấm | Loại | Chỉ được xem | Tiêu chí phụ trách | Loại model cần thử |
 |---|---|---|---|---|
-| **Đo** | Code | File video | BR5, CP3, CP5, Q9 | FFmpeg, OpenCV |
+| **Thông số (Code)** | Code | File video | BR5, CP3, CP5, Q9 | FFmpeg, OpenCV |
 | **Chữ** | OCR + model ngôn ngữ | Chữ kèm giây hiện, vị trí; copy, font, vùng an toàn | BR3, BC4, BC5, Q4, CP4 | OCR tiếng Việt, model ngôn ngữ nhỏ |
 | **Brand và sản phẩm** | Model nhìn ảnh, nét cao | Ảnh phóng to của logo, sản phẩm; brand assets gốc | BC1, BC2, BC3, BC6, CP2 | Model mạnh về chi tiết ảnh |
 | **Hình và chuyển động** | Model xem video | Chuỗi frame dày, cặp shot cạnh nhau, shot list | Q1, Q2, Q5, Q6, Q7, Q8 | Model nhận video trực tiếp |
@@ -82,7 +82,7 @@ Mỗi tiêu chí có đúng một bộ phụ trách. Q3 và BC8 vẫn do ngườ
 
 ### Luồng chạy
 1. **Chuẩn bị (một lần):** tách shot, cắt frame, OCR, tách audio, đọc trace của agent.
-2. **Thẻ ý đồ:** một câu nói video nhại hay bắt trend gì, người làm xác nhận. Mọi bộ chấm đọc cùng thẻ này, để không báo nhầm như với hai video GTA.
+2. **Ý đồ video:** một câu nói video nhại hay bắt trend gì, người làm xác nhận. Mọi bộ chấm đọc cùng ý đồ này, để không báo nhầm như với hai video GTA.
 3. **Chấm song song:** các bộ không thấy kết quả của nhau.
 4. **Chuyển việc:** thấy lỗi ngoài phần mình thì ghi "chuyển cho bộ X", không tự báo. Bộ X xem lại đúng giây đó rồi mới báo.
 5. **Gộp bằng code:** cùng mã lỗi và cùng đoạn giây thì thành một phiếu.
@@ -184,7 +184,7 @@ Khi agent render lại một shot, chỉ chấm shot đó và hai chỗ nối.
 - **Logo và sản phẩm.** Lỗi nhỏ dễ mất khi video bị thu nhỏ. Mỗi shot có logo hoặc sản phẩm luôn gửi kèm một ảnh cắt nét và ảnh gốc để so, kể cả khi bước 3 không báo gì.
 - **Chữ đọc bằng OCR.** OCR có thể đọc sai dấu tiếng Việt hoặc chữ cách điệu. OCR thấy lệch thì chuyển AI đọc lại, không tự trả video về.
 
-**Giảm phần chữ trong đề bài:** đặt luật và brand guidelines lên đầu để dùng cache, bỏ tiêu chí không áp dụng, ví dụ video không có lời đọc thì bỏ nhóm âm thanh. Phần này tiết kiệm ít hơn giảm ảnh. Trong phiên API đã đo, 73% tiền là đưa ảnh và đề bài vào lần đầu.
+**Giảm phần chữ trong prompt:** đặt luật và brand guidelines lên đầu để dùng cache, bỏ tiêu chí không áp dụng, ví dụ video không có lời đọc thì bỏ nhóm âm thanh. Phần này tiết kiệm ít hơn giảm ảnh. Trong phiên API đã đo, 73% tiền là đưa ảnh và prompt vào lần đầu.
 
 **Điều kiện để dùng quy trình này:** chạy lại trên các cảnh đã có nhãn. Tỉ lệ bỏ sót không tăng so với v1 thì mới thay.
 
@@ -241,7 +241,7 @@ Với benchmark, video ngắn hơn nên nhanh và rẻ hơn:
 
 Bản API gửi hết ảnh ngay lượt đầu, gọi nhiều lần phóng to cùng lúc và giới hạn 20 ảnh. Mới thử một video, nên chưa kết luận được API chấm tốt hơn.
 
-**Tiền nằm ở đâu:** trong $0,58, khoảng $0,42 (73%) là tiền đưa ảnh và đề bài vào lần đầu, $0,14 (25%) là phần AI viết ra, còn lại là đọc lại cache. Hai cách giảm lớn nhất là đổi sang model nhận thẳng video, và chỉ chấm lại shot đã sửa.
+**Tiền nằm ở đâu:** trong $0,58, khoảng $0,42 (73%) là tiền đưa ảnh và prompt vào lần đầu, $0,14 (25%) là phần AI viết ra, còn lại là đọc lại cache. Hai cách giảm lớn nhất là đổi sang model nhận thẳng video, và chỉ chấm lại shot đã sửa.
 
 **So với mục tiêu:** v1 chậm hơn mức 90 giây của gói Tiêu chuẩn. Hai chỗ cắt trước là giới hạn số lần phóng to và chỉ chấm lại shot đã sửa.
 

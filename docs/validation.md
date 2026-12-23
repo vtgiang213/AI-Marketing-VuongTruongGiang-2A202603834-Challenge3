@@ -127,7 +127,7 @@ Khoảng tin cậy 95% của tỉ lệ bắt cảnh sai: Opus 55–95%, Qwen4-Ma
 | Video và ảnh nhỏ | 6/12 [25–75%] | 3/12 | 1/12 | $0,017 | 22,5 giây |
 | Thêm 5 ảnh nét | 8/12 [39–86%] | 6/12 | 0/11 | $0,028 | 22,5 giây |
 
-Bắt thêm 3 cảnh, mất 1 cảnh (p ≈ 0,63), nên chưa kết luận được là tốt hơn. Thiếu một cảnh ổn vì chạm trần chi. Ảnh và câu nhắc được thêm cùng lúc, nên chưa biết phần nào có tác dụng.
+Bắt thêm 3 cảnh, mất 1 cảnh (p ≈ 0,63), nên chưa kết luận được là tốt hơn. Thiếu một cảnh ổn vì chạm trần chi phí. Ảnh và câu nhắc được thêm cùng lúc, nên chưa biết phần nào có tác dụng.
 
 **Giới hạn của phép so:**
 - Opus được tự phóng to từng vùng, năm model kia thì không. Một phần chênh lệch có thể đến từ đây.
@@ -158,7 +158,7 @@ Muốn nói bỏ sót tối đa 10% với độ tin cậy 95% thì cần ít nh�
 |---|---|---|
 | Báo cả lỗi nhỏ ở video tốt | 10/10 video tốt của VideoFeedback có ít nhất một lỗi | AI đề xuất mức phải sửa hoặc nên sửa, chỉ mức phải sửa mới giữ video lại |
 | Hỏi quyền hình ảnh với mọi khuôn mặt | CP2 báo ở 9/24 cảnh, 5 cảnh trong đó là cảnh ổn | Chỉ báo logo, nhân vật nhận ra được |
-| Không hiểu ý đồ video | Báo nhầm kiểu lướt cảnh và chi tiết theo phong cách game | Thẻ ý đồ, người làm xác nhận trước khi chấm |
+| Không hiểu ý đồ video | Báo nhầm kiểu lướt cảnh và chi tiết theo phong cách game | Ghi sẵn ý đồ video, người làm xác nhận trước khi chấm |
 | Một lỗi, hai mã | Hai phiên ghi cùng lỗi với mã khác nhau | Gộp theo đoạn giây và vật thể, đo riêng mức khớp mã |
 | Không nghe được tiếng | 6 video đều cần người nghe | Module Âm thanh |
 

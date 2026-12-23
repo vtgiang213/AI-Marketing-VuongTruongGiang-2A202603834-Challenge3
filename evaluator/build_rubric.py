@@ -6,7 +6,7 @@ A, B = E.rd(E.ROOT + '/docs/criteria.md'), E.rd(E.ROOT + '/docs/scoring-rules.md
 row = lambda t: {c[0]: c for c in ([x.strip() for x in l.strip('|').split('|')] for l in t.split('\n') if re.match(r'\| (BR|BC|Q|CP)\d+ \|', l))}
 rule = {l.split()[1]: [x.strip() for x in l.strip('|').split('|')] for l in B.split('\n') if re.match(r'\| (BR|BC|Q|CP)\d+ \w', l)}
 crit = row(A)
-MOD = {'Đo': 'BR5 CP3 CP5 Q9', 'Chữ': 'BR3 BC4 BC5 Q4 CP4', 'Brand': 'BC1 BC2 BC3 BC6 CP2', 'Hình': 'Q1 Q2 Q5 Q6 Q7 Q8', 'Brief': 'BR1 BR2 BR4 Q3 CP1', 'Âm thanh': 'BR6 BC7 BC8 Q10'}
+MOD = {'Thông số (Code)': 'BR5 CP3 CP5 Q9', 'Chữ': 'BR3 BC4 BC5 Q4 CP4', 'Brand': 'BC1 BC2 BC3 BC6 CP2', 'Hình': 'Q1 Q2 Q5 Q6 Q7 Q8', 'Brief': 'BR1 BR2 BR4 Q3 CP1', 'Âm thanh': 'BR6 BC7 BC8 Q10'}
 mod = {c: k for k, v in MOD.items() for c in v.split()}
 CODE = {'BR5', 'CP3', 'CP5', 'Q9'}; HUM = E.HUMAN | {'BR6', 'BC7'}
 who = lambda c: 'Code' if c in CODE else 'Người' if c in HUM else 'AI'
@@ -53,7 +53,7 @@ Code áp luật và ra kết luận. AI chỉ báo lỗi kèm giây và căn c�
 ## 3. Module
 | Module | Tiêu chí | Đang chạy bằng |
 |---|---|---|
-| **Đo** | {MOD['Đo'].replace(' ', ', ')} | Code |
+| **Thông số (Code)** | {MOD['Thông số (Code)'].replace(' ', ', ')} | Code |
 | **Chữ** | {MOD['Chữ'].replace(' ', ', ')} | Model chấm chung |
 | **Brand** | {MOD['Brand'].replace(' ', ', ')} | Model chấm chung |
 | **Hình** | {MOD['Hình'].replace(' ', ', ')} | Model chấm chung; Q6 do người |

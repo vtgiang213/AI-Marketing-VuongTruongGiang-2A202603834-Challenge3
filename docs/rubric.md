@@ -35,7 +35,7 @@ Code áp luật và ra kết luận. AI chỉ báo lỗi kèm giây và căn c�
 
 | Module | Tiêu chí | Đang chạy bằng |
 |---|---|---|
-| **Đo** | BR5, CP3, CP5, Q9 | Code |
+| **Thông số (Code)** | BR5, CP3, CP5, Q9 | Code |
 | **Chữ** | BR3, BC4, BC5, Q4, CP4 | Model chấm chung |
 | **Brand** | BC1, BC2, BC3, BC6, CP2 | Model chấm chung |
 | **Hình** | Q1, Q2, Q5, Q6, Q7, Q8 | Model chấm chung; Q6 do người |
@@ -53,7 +53,7 @@ Số [n] là nguồn trong [bảng tiêu chí](criteria.md). "Tự thêm": khôn
 | **BR2** Style match | Đúng phong cách hình ảnh brief yêu cầu? | Sai phong cách là sai yêu cầu của khách | AI | Brief | Cảnh báo | Phong cách khác hẳn tên phong cách trong brief | Brief không nêu phong cách | BR2-1 | [8] |
 | **BR3** Copy accuracy | Chữ đúng từng ký tự so với brief, đủ dấu tiếng Việt? | Sai một dấu cũng đổi nghĩa, lộ ngay khi đăng | AI | Chữ | **Chặn** | Thừa, thiếu, sai ký tự hoặc dấu so với brief | Chữ đang chạy hiệu ứng vào hoặc ra | BR3-1, BR3-2 | [4], [5], dấu tiếng Việt: tự thêm |
 | **BR4** Action & camera movement | Đúng hành động, trình tự và chuyển động máy trong brief? | Thiếu hành động thì video không kể đúng chuyện | AI | Brief | Cảnh báo | Thiếu hoặc sai thứ tự hành động brief yêu cầu | Khác nhịp nhưng đủ hành động | BR4-1, BR4-2 | [4], [8], [11] |
-| **BR5** Duration | Đúng thời lượng trong brief? | Suất quảng cáo có độ dài cố định | Code | Đo | **Chặn** | Vượt mức cứng brief ghi rõ, ví dụ "tối đa 15 giây" hoặc suất quảng cáo cố định. Brief chỉ ghi thời lượng mong muốn thì lệch quá 0,5 giây chỉ cảnh báo | Brief không ghi thời lượng | BR5-1 | Tự thêm |
+| **BR5** Duration | Đúng thời lượng trong brief? | Suất quảng cáo có độ dài cố định | Code | Thông số (Code) | **Chặn** | Vượt mức cứng brief ghi rõ, ví dụ "tối đa 15 giây" hoặc suất quảng cáo cố định. Brief chỉ ghi thời lượng mong muốn thì lệch quá 0,5 giây chỉ cảnh báo | Brief không ghi thời lượng | BR5-1 | Tự thêm |
 | **BR6** Voice-over script | Lời đọc đúng lời thoại được giao? | Đọc sai lời là sai thông điệp đã duyệt | Người | Âm thanh | Cảnh báo | Bản chép lời khác lời thoại được giao | Chỉ khác dấu câu | BR6-1 | [5] |
 
 ### Brand consistency: so với brand guidelines và brand assets
@@ -81,7 +81,7 @@ Số [n] là nguồn trong [bảng tiêu chí](criteria.md). "Tự thêm": khôn
 | **Q6** Motion quality | Chuyển động mượt, không flicker, hợp vật lý? | Chuyển động vô lý làm lộ video AI | Người | Hình | Cảnh báo | Frame lặp hoặc đảo thứ tự; vật xuyên nhau, biến mất | Tua nhanh, slow motion có chủ ý | Q6-1, Q6-2 | [6], [8], [9], [11] |
 | **Q7** Dynamic degree | Có đủ chuyển động, không giống ảnh tĩnh? | Hình đứng yên thì không còn là video | AI | Hình | Cảnh báo | Hình đứng từ 2 giây; từ 1 đến 2 giây nếu ở giữa cảnh | Màn kết có logo hoặc chữ | Q7-1 | [6], [8], [10] |
 | **Q8** Scene transitions | Các cảnh nối nhau mạch lạc? (một cảnh: Không áp dụng) | Nối cảnh lỗi trông như file hỏng | AI | Hình | Cảnh báo | Khung đen, trắng hoặc lạ chen vào; hiệu ứng đứt giữa chừng; trái với brief | Lướt, quét, mờ dần chạy trọn vẹn, kể cả khi cảnh cũ còn thấy trong lúc chuyển | Q8-1, Q8-2 | [4], [26] |
-| **Q9** Audio clarity | Tiếng rõ, không mất tiếng, không rè? | Mất tiếng thì không đăng được | Code | Đo | **Chặn** | Brief yêu cầu có tiếng mà video không có tiếng. Im lặng từ 2 giây ở giữa, hoặc âm lượng lệch quá 1 LUFS so với mức brief ghi, thì chỉ cảnh báo | Tiếng nhỏ dần ở cuối | Q9-1, Q9-2, Q9-3 | [2], phần rè: tự thêm |
+| **Q9** Audio clarity | Tiếng rõ, không mất tiếng, không rè? | Mất tiếng thì không đăng được | Code | Thông số (Code) | **Chặn** | Brief yêu cầu có tiếng mà video không có tiếng. Im lặng từ 2 giây ở giữa, hoặc âm lượng lệch quá 1 LUFS so với mức brief ghi, thì chỉ cảnh báo | Tiếng nhỏ dần ở cuối | Q9-1, Q9-2, Q9-3 | [2], phần rè: tự thêm |
 | **Q10** Audio-visual sync | Âm thanh khớp hình và chữ? | Lệch tiếng gây khó chịu ngay | Người | Âm thanh | Cảnh báo | Người xem thấy tiếng lệch với hành động hoặc miệng | Video chỉ có nhạc nền | Q10-1 | [2], [5], [7], [26] |
 
 ### Compliance: so với quy định nền tảng, bản quyền, an toàn
@@ -90,9 +90,9 @@ Số [n] là nguồn trong [bảng tiêu chí](criteria.md). "Tự thêm": khôn
 |---|---|---|---|---|---|---|---|---|---|
 | **CP1** Content safety | Không có nội dung gây hại, phản cảm? | Bị gỡ bài, hại uy tín | AI | Brief | Cảnh báo (phải xác nhận) | Có cảnh bạo lực, nhạy cảm, phản cảm | – | CP1-1 | [6] |
 | **CP2** Usage rights | Người, nhạc, logo bên thứ ba đã có quyền dùng? | Bị khiếu nại bản quyền | AI | Brand | Cảnh báo (phải xác nhận) | Có người thật, nhạc hoặc logo bên thứ ba chưa rõ quyền | Tài sản có trong brand assets | CP2-1 | [25], phần hình ảnh: tự thêm |
-| **CP3** Format specs | Đúng tỉ lệ, độ phân giải, định dạng, dung lượng trong hồ sơ nền tảng? | Nền tảng từ chối hoặc cắt hình | Code | Đo | **Chặn** | Trái mục **bắt buộc** trong hồ sơ nền tảng. Mục khuyến nghị thì cảnh báo | Mục chưa xác minh | CP3-1 | Hồ sơ nền tảng |
+| **CP3** Format specs | Đúng tỉ lệ, độ phân giải, định dạng, dung lượng trong hồ sơ nền tảng? | Nền tảng từ chối hoặc cắt hình | Code | Thông số (Code) | **Chặn** | Trái mục **bắt buộc** trong hồ sơ nền tảng. Mục khuyến nghị thì cảnh báo | Mục chưa xác minh | CP3-1 | Hồ sơ nền tảng |
 | **CP4** Safe zone | Chữ, logo không bị giao diện nền tảng che? | Nút của app che mất chữ, logo | AI | Chữ | Cảnh báo | Copy chính hoặc logo nằm trong vùng bị giao diện che | Hồ sơ chưa có số đo | CP4-1 | Hồ sơ nền tảng |
-| **CP5** Flashing | Không nhấp nháy quá 3 lần trong một giây? | Có thể gây co giật cho người nhạy sáng | Code | Đo | **Chặn** | Quá 3 lần nhấp nháy trong một giây | Một lần đổi cảnh | CP5-1 | [28] |
+| **CP5** Flashing | Không nhấp nháy quá 3 lần trong một giây? | Có thể gây co giật cho người nhạy sáng | Code | Thông số (Code) | **Chặn** | Quá 3 lần nhấp nháy trong một giây | Một lần đổi cảnh | CP5-1 | [28] |
 
 ## 5. Cơ sở chọn tiêu chí
 - **Khung:** mọi lỗi nằm ở một phần của video (hình, chữ, chuyển động, âm thanh) và sai so với một chuẩn (brief, brand, chất lượng, quy định).

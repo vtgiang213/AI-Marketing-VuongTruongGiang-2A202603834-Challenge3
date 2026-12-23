@@ -22,7 +22,7 @@ Có sẵn 5 video Vita Dream công khai. Bấm vào lỗi để nhảy tới đ�
 **Dùng được ngay để hỗ trợ người duyệt, chưa dùng được để tự quyết định đăng.** Model của gói Tiêu chuẩn sót ít nhất một nửa số cảnh sai trong benchmark, nên người vẫn phải xem hết video. Giá trị hiện tại là bắt thêm lỗi dễ lọt và viết sẵn yêu cầu sửa; chưa đo được có tiết kiệm thời gian hay không.
 
 ## Cách hoạt động
-![Kiến trúc: đo, chấm, áp luật, người chốt, rồi dùng phiếu lỗi để sửa agent](images/architecture.svg)
+![Kiến trúc: kiểm thông số, chấm, áp luật, người chốt, rồi dùng phiếu lỗi để sửa agent](images/architecture.svg)
 
 - **29 tiêu chí** trong 4 nhóm: đúng brief, đúng brand, chất lượng, quy định nền tảng.
 - **Code** chấm 4 tiêu chí đo được bằng số. **AI** báo lỗi ở 19 tiêu chí cần nhìn. **Người** chấm 6 tiêu chí cần nghe hoặc cảm nhận.
@@ -49,9 +49,9 @@ Mỗi lỗi thành một phiếu: trace, mô tả, khâu nghi gây ra, đề xu�
 
 | Gói | Model | Chi phí mỗi video | Dùng khi |
 |---|---|---|---|
-| Tiết kiệm | Code + Qwen3.8 Omni-Flash | $0,007 | Bản nháp. Rẻ nhất nhưng không nhanh hơn, trung vị 119 giây. Báo ít, nhưng không báo nhầm cảnh nào trong 12 cảnh ổn |
-| **Tiêu chuẩn** | Code + Gemini Helium | $0,034 | Bản đưa người duyệt |
-| Kỹ | Code + Helium + Qwen4-Max, lấy mọi cảnh báo | $0,10 | Bản sắp đăng |
+| Tiết kiệm | Code + Qwen3.8 Omni-Flash | \$0,007 | Bản nháp. Rẻ nhất nhưng không nhanh hơn, trung vị 119 giây. Báo ít, nhưng không báo nhầm cảnh nào trong 12 cảnh ổn |
+| **Tiêu chuẩn** | Code + Gemini Helium | \$0,034 | Bản đưa người duyệt |
+| Kỹ | Code + Helium + Qwen4-Max, lấy mọi cảnh báo | \$0,10 | Bản sắp đăng |
 
 Gói Kỹ bắt 8/12 cảnh sai và báo nhầm 3/12, nhưng đọc lại thì chỉ nêu đúng lỗi ở 4/12. Helium kèm ảnh nét có thể là lựa chọn tốt hơn.
 
@@ -63,7 +63,7 @@ Gói Kỹ bắt 8/12 cảnh sai và báo nhầm 3/12, nhưng đọc lại thì c
 
 **Chưa model nào đạt cả ba.** Opus bắt lỗi tốt nhất nhưng đắt; Gemini Helium rẻ và nhanh nhưng sót nhiều. Lỗi brand lọt ra ngoài khó gỡ hơn vài chục giây chờ, nên khi ba thứ mâu thuẫn, giữ mức bỏ sót trước.
 
-[Đo sáu model](docs/validation.md#model-rẻ-hơn-opus) · [Vì sao chọn các model này](docs/architecture.md#chọn-model) · [Vì sao là 5% tiền render](docs/architecture.md#chi-phí-chấm-so-với-chi-phí-làm-video)
+[Kết quả thử sáu model](docs/validation.md#model-rẻ-hơn-opus) · [Vì sao chọn các model này](docs/architecture.md#chọn-model) · [Vì sao là 5% tiền render](docs/architecture.md#chi-phí-chấm-so-với-chi-phí-làm-video)
 
 ## Bộ đánh giá có đáng tin không?
 Bảng này đo với Opus 5.6, model dùng để thử cách chấm. Kết quả của các model rẻ hơn, gồm model trong ba gói, nằm ở trang [Kiểm chứng](docs/validation.md#model-rẻ-hơn-opus).
@@ -82,7 +82,7 @@ Bảng này đo với Opus 5.6, model dùng để thử cách chấm. Kết qu�
 
 Số liệu benchmark lấy từ 64 cảnh và video của ba benchmark công khai: [Ad review](https://arxiv.org/abs/2611.13178), [VideoFeedback](https://arxiv.org/abs/2406.15252), [Artifact-Bench](https://arxiv.org/abs/2605.18984). Luật, code và cách tính được khóa trước khi mở nhãn. Ngoặc vuông là khoảng tin cậy 95%. 12 cảnh báo trên video Vita Dream được chọn để xem trước, nên chưa phải tỉ lệ chung.
 
-**Đo xong thì sửa tiếp.** Đọc lại từng cảnh cho thấy Helium nhiều lần chỉ viết "có chữ LIX trên áo" mà không nói sai gì; bỏ những lần đó thì nó nêu đúng lỗi ở 3/12 cảnh. Thêm 5 ảnh nét, con số này lên 6/12. Mới chạy một lần, nên chênh lệch vẫn có thể do ngẫu nhiên. [Chi tiết](docs/validation.md#model-rẻ-hơn-opus).
+**Thử xong thì chỉnh tiếp.** Đọc lại từng cảnh cho thấy Helium nhiều lần chỉ viết "có chữ LIX trên áo" mà không nói sai gì; bỏ những lần đó thì nó nêu đúng lỗi ở 3/12 cảnh. Thêm 5 ảnh nét, con số này lên 6/12. Mới chạy một lần, nên chênh lệch vẫn có thể do ngẫu nhiên. [Chi tiết](docs/validation.md#model-rẻ-hơn-opus).
 
 ## Đề xuất thử trong một tuần
 Đây là kế hoạch, chưa chạy.
